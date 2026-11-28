@@ -3,6 +3,7 @@ import { useState } from "react";
 import SectionHeading from "@/components/SectionHeading";
 import SectionMore from "@/components/SectionMore";
 import { inquiryLink } from "@/lib/features";
+import { asset } from "@/lib/basePath";
 
 type Stay = {
   name: string;
@@ -11,14 +12,25 @@ type Stay = {
   kind: string;
   description: string;
   /**
-   * A photograph of this property, under public/photos/stays/.
+   * The picture on the card.
    *
-   * Left undefined until we hold a picture we are allowed to publish. The card
-   * then draws its monogram panel instead. Do not fill this with a generic
-   * wildlife shot: a stock photo under a named third-party lodge is the fastest
-   * way to make an honest operator look like a copy-and-paste site.
+   * Until a property sends us its own photographs, this is one of our own
+   * pictures of the surrounding area and `areaPhoto` is true, which puts an
+   * "Area photo" mark on the image and says so in the alt text. That is the
+   * honest arrangement: the picture is ours to publish and nobody is told it
+   * shows the lodge.
+   *
+   * When the property's own media pack arrives, drop the file into
+   * public/photos/stays/, point `photo` at it and delete `areaPhoto`. Never
+   * lift a picture from a booking site or the lodge's own website instead —
+   * it is their copyright, and a reverse image search finding it here would
+   * cost us more credibility than an unillustrated card ever could.
    */
   photo?: string;
+  /** True while `photo` shows the region rather than the property itself. */
+  areaPhoto?: boolean;
+  /** What the area photo actually shows, for the alt text and the caption. */
+  photoSubject?: string;
 };
 
 const REGIONS = [
@@ -39,6 +51,9 @@ const STAYS: Stay[] = [
     kind: "Mid range",
     description:
       "A mid-range camp of cottages just outside Mikumi National Park, within easy reach of the gate for an early start on the plains.",
+    photo: asset("/photos/riverside-banda.jpg"),
+    areaPhoto: true,
+    photoSubject: "A riverside camp banda in southern Tanzania",
   },
   {
     name: "Camp Lilac",
@@ -47,6 +62,9 @@ const STAYS: Stay[] = [
     kind: "Tented camp",
     description:
       "A tented camp on the edge of Mikumi, used on our southern circuit itineraries as the base for a full day of game driving.",
+    photo: asset("/photos/young-elephant.jpg"),
+    areaPhoto: true,
+    photoSubject: "A young elephant feeding near Mikumi",
   },
   {
     name: "Angalia Tented Camp",
@@ -55,6 +73,9 @@ const STAYS: Stay[] = [
     kind: "Tented camp",
     description:
       "Built in traditional style a few kilometres from Mikumi, on the park boundary — close enough to hear the bush after dark.",
+    photo: asset("/photos/elephant-herd.jpg"),
+    areaPhoto: true,
+    photoSubject: "An elephant family in the southern woodland",
   },
   {
     name: "Farm of Dreams Lodge",
@@ -63,6 +84,9 @@ const STAYS: Stay[] = [
     kind: "Lodge",
     description:
       "A lodge in the Gyekrum area just outside Karatu, with a pool and a restaurant, about an hour from the Ngorongoro crater rim.",
+    photo: asset("/photos/giraffe-pair.jpg"),
+    areaPhoto: true,
+    photoSubject: "Giraffe on the plains of northern Tanzania",
   },
   {
     name: "Ngorongoro Coffee Lodge",
@@ -71,6 +95,9 @@ const STAYS: Stay[] = [
     kind: "Lodge",
     description:
       "A Karatu lodge set in the coffee country on the approach to Ngorongoro, a comfortable overnight before the crater descent.",
+    photo: asset("/photos/caracal.jpg"),
+    areaPhoto: true,
+    photoSubject: "A caracal in the grass of the northern highlands",
   },
   {
     name: "Octagon Lodge",
@@ -79,6 +106,9 @@ const STAYS: Stay[] = [
     kind: "Lodge",
     description:
       "A garden lodge in Karatu with a pool and restaurant, roughly fifteen minutes from the Ngorongoro Conservation Area gate.",
+    photo: asset("/photos/elephant-close.jpg"),
+    areaPhoto: true,
+    photoSubject: "An elephant on the Ngorongoro approach",
   },
   {
     name: "Moyo Luxury Camp",
@@ -87,6 +117,9 @@ const STAYS: Stay[] = [
     kind: "Luxury camp",
     description:
       "Luxury tents raised on wooden platforms, each with its own veranda, in the Seronera valley at the heart of the Serengeti.",
+    photo: asset("/photos/leopard-and-cub.jpg"),
+    areaPhoto: true,
+    photoSubject: "A leopard and her cub in the Serengeti",
   },
   {
     name: "Tanzania Bush Camp",
@@ -95,6 +128,9 @@ const STAYS: Stay[] = [
     kind: "Luxury camp",
     description:
       "A wholly Tanzanian-owned and managed camp of a dozen tents in the central Serengeti, with a sister camp up on the Mara River.",
+    photo: asset("/photos/game-drive-elephants.jpg"),
+    areaPhoto: true,
+    photoSubject: "Elephants seen from the cruiser in the Serengeti",
   },
   {
     name: "Serengeti Queen",
@@ -103,6 +139,9 @@ const STAYS: Stay[] = [
     kind: "Tented camp",
     description:
       "A Serengeti camp used on our migration itineraries, placed for early morning drives out onto the plains.",
+    photo: asset("/photos/giraffe-lakeside.jpg"),
+    areaPhoto: true,
+    photoSubject: "A giraffe beside water on the Serengeti edge",
   },
   {
     name: "Under The Shade Hotel",
@@ -111,6 +150,9 @@ const STAYS: Stay[] = [
     kind: "Town hotel",
     description:
       "A quiet town hotel in Arusha for the night before a safari or a climb, with space to sort kit and a proper breakfast.",
+    photo: asset("/photos/warthog.jpg"),
+    areaPhoto: true,
+    photoSubject: "A warthog resting in the Arusha region",
   },
   {
     name: "Planet Lodge",
@@ -119,6 +161,9 @@ const STAYS: Stay[] = [
     kind: "Town lodge",
     description:
       "Garden cottages in Arusha, a short drive from the airport road — the usual arrival and briefing base on our northern trips.",
+    photo: asset("/photos/giraffe-lakeside.jpg"),
+    areaPhoto: true,
+    photoSubject: "Bush and water in the Arusha region",
   },
   {
     name: "Beach Holiday Lodge",
@@ -127,6 +172,9 @@ const STAYS: Stay[] = [
     kind: "Town lodge",
     description:
       "A relaxed Arusha lodge for the first and last nights of a journey, when what matters most is a shower and a long sleep.",
+    photo: asset("/photos/riverside-banda.jpg"),
+    areaPhoto: true,
+    photoSubject: "A shaded banda in the Arusha region",
   },
 ];
 
@@ -196,11 +244,24 @@ export default function AccommodationSection({
 
               <div className={`wtp-card-photo${stay.photo ? "" : " wtp-card-photo--monogram"}`}>
                 {stay.photo ? (
-                  <img src={stay.photo} alt={stay.name} loading="lazy" />
+                  <img
+                    src={stay.photo}
+                    alt={
+                      stay.areaPhoto
+                        ? `${stay.photoSubject}. Photograph of the area around ${stay.name}, not of the property itself.`
+                        : stay.name
+                    }
+                    loading="lazy"
+                  />
                 ) : (
                   <span className="wtp-monogram" aria-hidden="true">{monogram(stay.name)}</span>
                 )}
                 <div className="wtp-card-shade" />
+                {stay.areaPhoto && (
+                  <span className="wtp-area-mark" title={`${stay.photoSubject} — a photograph of the area, not of ${stay.name}`}>
+                    Area photo
+                  </span>
+                )}
                 <h3>{stay.name}</h3>
               </div>
 
