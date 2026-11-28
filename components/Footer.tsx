@@ -67,6 +67,7 @@ export default function Footer() {
             <ul className="space-y-2.5">
               <li><Link href={ROUTES.whyUs}>The 4x4 fleet standard</Link></li>
               <li><Link href={ROUTES.styles}>Safari styles &amp; camps</Link></li>
+              <li><Link href={ROUTES.stays}>Where you will stay</Link></li>
               <li><Link href={ROUTES.faqs}>Migration timing guide</Link></li>
               <li><Link href={ROUTES.faqs}>Luggage &amp; flight rules</Link></li>
               <li><Link href={ROUTES.faqs}>Health &amp; visa advice</Link></li>

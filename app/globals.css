@@ -1476,3 +1476,41 @@ h1, h2, h3, h4, h5, h6,
   min-height: 0;
   padding: 11px 0;
 }
+
+/* ==========================================================================
+   Accommodation card without a photograph
+   A monogram panel, so a stay we have no picture of still looks deliberate
+   rather than broken. Swap in a real photo and this never renders.
+   ========================================================================== */
+
+.wtp-card-photo--monogram {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(120% 120% at 30% 15%, rgba(204, 145, 56, 0.28), transparent 60%),
+    linear-gradient(150deg, #5d2708 0%, #402004 55%, #2b1503 100%);
+}
+
+.wtp-card-photo--monogram::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(204, 145, 56, 0.35);
+  pointer-events: none;
+}
+
+.wtp-monogram {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 26px;
+  color: rgba(204, 145, 56, 0.9);
+  font-family: var(--font-heading);
+  font-size: 54px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  line-height: 1;
+}
+
+.wtp-card-photo--monogram .wtp-card-shade {
+  background: linear-gradient(transparent 55%, rgba(0, 0, 0, 0.55));
+}

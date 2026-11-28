@@ -39,6 +39,7 @@ export const ROUTES = {
   destinations: "/destinations",
   experiences: "/experiences",
   whyUs: "/why-us",
+  stays: "/accommodation",
   stories: "/stories",
   faqs: "/faqs",
   plan: "/plan",

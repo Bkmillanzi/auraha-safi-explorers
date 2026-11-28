@@ -232,6 +232,7 @@ real route, because `/#faqs` reads as a template and `/faqs` reads as a site:
 | `/stories` | `out/stories.html` | traveller stories |
 | `/faqs` | `out/faqs.html` | the numbered accordion |
 | `/plan` | `out/plan.html` | the trip planner (the primary call to action) |
+| `/accommodation` | `out/accommodation.html` | the camps and lodges we book, by region |
 | `/destinations` | `out/destinations.html` | behind `SHOW_DESTINATIONS`; 404s while off |
 
 `output: "export"` writes `faqs.html`, not `faqs/index.html`, and **the nginx
@@ -252,6 +253,11 @@ Sections are shared between the home page and their own page, so each one takes
 re-encoded at quality 68 (`sips -Z 1600 -s format jpeg -s formatOptions 68`).
 They are theirs to use. Reference them through `asset()` like any other local
 image.
+
+The twelve camps and lodges on `/accommodation` have no photographs yet, so
+their cards draw a monogram panel. `public/photos/stays/README.md` explains how
+to add a real picture. Never substitute a stock or wildlife image for a named
+third-party property.
 
 Three images are still stock, all of them coast shots we have no replacement
 for: the Zanzibar day trip, the Zanzibar destination card and the Zanzibar

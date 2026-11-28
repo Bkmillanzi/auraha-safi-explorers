@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { name: "Destinations", href: ROUTES.destinations },
   { name: "Safari styles", href: ROUTES.styles },
   { name: "Day trips", href: ROUTES.experiences },
+  { name: "Where you stay", href: ROUTES.stays },
   { name: "Why us", href: ROUTES.whyUs },
   { name: "FAQs", href: ROUTES.faqs },
 ].filter(link => SHOW_DESTINATIONS || link.href !== ROUTES.destinations);
