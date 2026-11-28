@@ -83,6 +83,15 @@ grep -c '"/auraha-safi-explorers/' out/index.html
 This must print `0`. Anything else means `NEXT_PUBLIC_BASE_PATH` leaked into
 your shell; unset it and rebuild.
 
+**Do not chain that check into the rsync with `&&`.** `grep -c` exits 1 when
+it counts zero matches, so `grep -c ... && rsync ...` prints a reassuring `0`
+and then silently skips the upload. This has already caused one "deployed"
+site that was still serving the previous build. Capture it instead:
+
+```bash
+leaks=$(grep -c '"/auraha-safi-explorers/' out/index.html || true); [ "$leaks" = "0" ] || exit 1
+```
+
 ### 3. Upload
 
 ```bash
@@ -118,6 +127,13 @@ Then check whatever you changed is really there, for example:
 
 ```bash
 curl -s https://aurahasafi.com | grep -c 'Plan My Safari'
+```
+
+Compare sizes rather than trusting a 200 — a stale file answers just as
+cheerfully as a fresh one:
+
+```bash
+wc -c < out/accommodation.html; curl -s https://aurahasafi.com/accommodation | wc -c
 ```
 
 Browsers cache hard. When something looks unchanged, re-check with a
@@ -265,8 +281,9 @@ traveller story. Swap them the moment the client sends coast photography.
 
 ## A note on aurahasafi.com DNS
 
-As of 28 Nov 2026 `aurahasafi.com` resolves to `18.236.27.87` and
-`44.232.4.155` — AWS parking addresses, not the Contabo VPS, which is
-`207.180.251.63` (`varlecon.com` still points there). HTTPS to the domain times
-out. Until the A records point back at the VPS, the rsync step above cannot
-run and the domain serves nothing.
+On 28 Nov 2026 `aurahasafi.com` briefly resolved to `18.236.27.87` and
+`44.232.4.155` — AWS parking addresses rather than the Contabo VPS at
+`207.180.251.63` — and the domain served nothing. It was put back the same
+day. If rsync starts timing out again, check `dig +short aurahasafi.com`
+before assuming the server is down; `varlecon.com` on the same box is a quick
+second opinion.
