@@ -150,9 +150,9 @@ const STAYS: Stay[] = [
     kind: "Town hotel",
     description:
       "A quiet town hotel in Arusha for the night before a safari or a climb, with space to sort kit and a proper breakfast.",
-    photo: asset("/photos/warthog.jpg"),
+    photo: asset("/photos/stays/arusha-mount-meru.jpg"),
     areaPhoto: true,
-    photoSubject: "A warthog resting in the Arusha region",
+    photoSubject: "Mount Meru rising over the Arusha region",
   },
   {
     name: "Planet Lodge",
@@ -161,9 +161,9 @@ const STAYS: Stay[] = [
     kind: "Town lodge",
     description:
       "Garden cottages in Arusha, a short drive from the airport road — the usual arrival and briefing base on our northern trips.",
-    photo: asset("/photos/giraffe-lakeside.jpg"),
+    photo: asset("/photos/warthog.jpg"),
     areaPhoto: true,
-    photoSubject: "Bush and water in the Arusha region",
+    photoSubject: "A warthog in the bush of the Arusha region",
   },
   {
     name: "Beach Holiday Lodge",
