@@ -1,106 +1,94 @@
 "use client";
+import SectionHeading from "@/components/SectionHeading";
 
 const PILLARS = [
   {
     icon: (
-      <svg className="w-6 h-6 text-[#B8722E]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6}>
+        <path d="M12 3 4 6v5.5c0 4.6 3.3 8.3 8 9.5 4.7-1.2 8-4.9 8-9.5V6l-8-3Z" strokeLinejoin="round" />
+        <path d="m9 12 2 2 4-4" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     ),
-    title: "AMREF Flying Doctors Included",
-    description: "Your safety is non-negotiable. Every traveler receives emergency aero-medical air ambulance evacuation coverage across all remote Tanzania national parks.",
-    badge: "Safety Assured",
+    title: "AMREF Flying Doctors included",
+    description: "Every traveller is covered for emergency aero-medical evacuation across Tanzania's remote national parks. Safety is not an optional extra.",
+    badge: "Safety assured",
   },
   {
     icon: (
-      <svg className="w-6 h-6 text-[#B8722E]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6}>
+        <path d="M3 16h18M5 16l1.6-5.2A2 2 0 0 1 8.5 9.4h7a2 2 0 0 1 1.9 1.4L19 16" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="7.5" cy="18" r="1.6" />
+        <circle cx="16.5" cy="18" r="1.6" />
       </svg>
     ),
-    title: "Custom 4x4 Safari Cruisers",
-    description: "Modified Toyota Land Cruisers with pop-up photography roofs, guaranteed window seats, inverter charging sockets, 40L fridge, and high-spec binoculars.",
-    badge: "The Fleet Standard",
+    title: "Custom 4x4 safari cruisers",
+    description: "Modified Land Cruisers with pop-up photography roofs, guaranteed window seats, charging sockets, a 40 L fridge and proper binoculars.",
+    badge: "The fleet standard",
   },
   {
     icon: (
-      <svg className="w-6 h-6 text-[#B8722E]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6}>
+        <circle cx="12" cy="8" r="3.4" />
+        <path d="M4.5 20a7.5 7.5 0 0 1 15 0" strokeLinecap="round" />
       </svg>
     ),
-    title: "Native Master Guides (TATO/KPSGA)",
-    description: "Born and raised in Tanzania with 10+ years field tracking experience. Expert wildlife behaviorists, birding specialists, and warm Swahili hosts.",
-    badge: "Local Maestros",
+    title: "Native master guides",
+    description: "TATO and KPSGA certified, born and raised here, with ten years or more in the field. Wildlife behaviourists, birders and warm Swahili hosts.",
+    badge: "Local maestros",
   },
   {
     icon: (
-      <svg className="w-6 h-6 text-[#B8722E]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z" />
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6}>
+        <path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z" strokeLinejoin="round" />
+        <path d="m9.5 13 5-5" strokeLinecap="round" />
       </svg>
     ),
-    title: "100% Transparent All-Inclusive",
-    description: "Zero surprise park fees at the gate. All TANAPA conservation permits, Ngorongoro caldera vehicle fees, concession taxes, and 18% VAT are explicitly covered.",
-    badge: "No Hidden Costs",
+    title: "Transparent, all-inclusive pricing",
+    description: "No surprise fees at the gate. TANAPA permits, Ngorongoro crater vehicle fees, concession charges and 18% VAT are all written into the quote.",
+    badge: "No hidden costs",
   },
   {
     icon: (
-      <svg className="w-6 h-6 text-[#B8722E]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6}>
+        <path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9Z" strokeLinejoin="round" />
       </svg>
     ),
-    title: "Ethical Mountain & Porter Welfare",
-    description: "We strictly adhere to KPAP fair-wage guidelines on Kilimanjaro and Meru: nutritious meals, warm gear, regulated load weights, and fair compensation.",
-    badge: "KPAP Aligned",
+    title: "Ethical mountain crews",
+    description: "We follow KPAP fair-wage guidelines on Kilimanjaro and Meru: proper meals, warm gear, regulated load weights and fair pay for every porter.",
+    badge: "KPAP aligned",
   },
   {
     icon: (
-      <svg className="w-6 h-6 text-[#B8722E]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6}>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     ),
-    title: "24/7 Tailor-Made Concierge",
-    description: "Direct WhatsApp support with your personal safari designer in Arusha from initial flight planning to your last sunset cocktail in Zanzibar.",
-    badge: "Personal Touch",
+    title: "A planner you can reach",
+    description: "Direct WhatsApp contact with your safari designer in Arusha, from the first flight question to the last sunset in Zanzibar.",
+    badge: "Personal touch",
   },
 ];
 
-export default function WhyUsSection() {
+export default function WhyUsSection({ hideHeading }: Readonly<{ hideHeading?: boolean }>) {
   return (
-    <section className="py-20 lg:py-28 bg-white border-t border-stone-200/80" id="why-us">
-      <div className="container mx-auto px-6 max-w-7xl">
-        <div className="max-w-3xl mx-auto text-center mb-16">
-          <p className="text-[#B8722E] font-bold text-xs uppercase tracking-[0.2em] mb-2">
-            THE AURAHA SAFI STANDARD
-          </p>
-          <h2 className="font-serif text-3xl sm:text-4xl font-black text-[#1B4332] tracking-tight mb-4">
-            Why Discerning Travelers Choose Us
-          </h2>
-          <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
-            In Swahili, <span className="font-semibold text-stone-900">Raha Safi</span> means pure, untainted joy. We don&apos;t just sell packages — we craft seamless, safe, and deeply personal East African expeditions.
-          </p>
-        </div>
+    <section className="wtp-section wtp-section--surface" id="why-us">
+      <div className="wtp-section-inner">
+        {!hideHeading && (
+          <SectionHeading
+            kicker="The journey matters"
+            title="Travel Tanzania with us"
+            lede="In Swahili, raha safi means pure, untainted joy. We don't sell packages off a shelf — we plan seamless, safe and personal East African journeys, and we stand behind every detail of them."
+          />
+        )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {PILLARS.map((pillar) => (
-            <div
-              key={pillar.title}
-              className="card-hover rounded-2xl bg-stone-50/60 p-8 border border-stone-200/90 shadow-sm hover:shadow-md relative flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-5">
-                  <div className="w-12 h-12 rounded-xl bg-[#B8722E]/10 flex items-center justify-center">
-                    {pillar.icon}
-                  </div>
-                  <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70">
-                    {pillar.badge}
-                  </span>
-                </div>
-                <h3 className="font-serif text-lg font-bold text-stone-900 mb-2">{pillar.title}</h3>
-                <p className="text-stone-600 text-xs leading-relaxed mb-4">{pillar.description}</p>
-              </div>
-              <div className="pt-3 border-t border-stone-200/80 flex items-center text-[11px] font-semibold text-[#B8722E]">
-                <span>Verified Quality Standard</span>
-                <span className="ml-1.5">✓</span>
-              </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-9">
+          {PILLARS.map(pillar => (
+            <div key={pillar.title} className="wtp-tile">
+              <div className="wtp-tile-icon">{pillar.icon}</div>
+              <h3>{pillar.title}</h3>
+              <p>{pillar.description}</p>
+              <div className="wtp-tile-foot">{pillar.badge}</div>
             </div>
           ))}
         </div>

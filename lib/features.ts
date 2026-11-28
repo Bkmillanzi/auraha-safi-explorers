@@ -21,7 +21,28 @@ export const SHOW_DESTINATIONS = false;
  * While Destinations is hidden they fall back to Safari Packages, which
  * covers the same places, rather than dead-ending on a missing anchor.
  */
-export const destinationsHref = SHOW_DESTINATIONS ? "#destinations" : "#packages";
+export const destinationsHref = SHOW_DESTINATIONS ? "/destinations" : "/safari-packages";
+
+/**
+ * Real routes, not in-page anchors.
+ *
+ * Every section of the site also has a page of its own, so a visitor who taps
+ * "Safari packages" lands on /safari-packages rather than on a hash fragment.
+ * Keep this the single source of truth — the navigation, the footer and every
+ * call to action read from it.
+ */
+export const ROUTES = {
+  home: "/",
+  tanzania: "/tanzania",
+  packages: "/safari-packages",
+  styles: "/safari-styles",
+  destinations: "/destinations",
+  experiences: "/experiences",
+  whyUs: "/why-us",
+  stories: "/stories",
+  faqs: "/faqs",
+  plan: "/plan",
+} as const;
 
 export const WHATSAPP_URL = "https://wa.me/255658402886";
 export const INQUIRY_EMAIL = "info@aurahasafi.com";
@@ -82,7 +103,7 @@ type InquiryLinkProps = {
 export function inquiryLink(context?: string): InquiryLinkProps {
   if (SHOW_TRIP_PLANNER) {
     return {
-      href: "#planner",
+      href: "/plan",
       onClick: () => rememberInterest(context),
     };
   }

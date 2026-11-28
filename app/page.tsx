@@ -7,28 +7,26 @@ import DestinationsSection from "@/components/DestinationsSection";
 import PackagesSection from "@/components/PackagesSection";
 import ExperiencesSection from "@/components/ExperiencesSection";
 import StatsSection from "@/components/StatsSection";
-import TripPlannerSection from "@/components/TripPlannerSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import FaqSection from "@/components/FaqSection";
 import NewsletterSection from "@/components/NewsletterSection";
 import Footer from "@/components/Footer";
-import { SHOW_DESTINATIONS, SHOW_TRIP_PLANNER } from "@/lib/features";
+import { SHOW_DESTINATIONS, ROUTES } from "@/lib/features";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen">
       <Navbar />
       <HeroSection />
       <TanzaniaAwaitsSection />
-      <SafariStylesSection />
+      <SafariStylesSection moreHref={ROUTES.styles} moreLabel="Explore all safari styles" />
       <WhyUsSection />
       {SHOW_DESTINATIONS && <DestinationsSection />}
-      <PackagesSection />
-      {SHOW_TRIP_PLANNER && <TripPlannerSection />}
-      <ExperiencesSection />
+      <PackagesSection moreHref={ROUTES.packages} moreLabel="Explore all safari packages" />
+      <ExperiencesSection moreHref={ROUTES.experiences} moreLabel="Explore all day trips" />
       <StatsSection />
-      <TestimonialsSection />
-      <FaqSection />
+      <TestimonialsSection moreHref={ROUTES.stories} moreLabel="Read more traveller stories" />
+      <FaqSection moreHref={ROUTES.faqs} moreLabel="Explore all questions" />
       <NewsletterSection />
       <Footer />
     </main>

@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { asset } from "@/lib/basePath";
 
 function Counter({ target, suffix = "" }: Readonly<{ target: number; suffix?: string }>) {
   const [count, setCount] = useState(0);
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLSpanElement>(null);
   const started = useRef(false);
 
   useEffect(() => {
@@ -24,45 +25,76 @@ function Counter({ target, suffix = "" }: Readonly<{ target: number; suffix?: st
     return () => observer.disconnect();
   }, [target]);
 
-  return <div ref={ref}>{count.toLocaleString()}{suffix}</div>;
+  return <span ref={ref}>{count.toLocaleString()}{suffix}</span>;
 }
 
 const STATS = [
-  { label: "Happy Travelers", value: 48000, suffix: "+" },
-  { label: "Destinations Covered", value: 120, suffix: "+" },
-  { label: "Expert Guides", value: 340, suffix: "+" },
-  { label: "Years of Excellence", value: 15, suffix: "" },
+  { label: "Guests guided", value: 48000, suffix: "+" },
+  { label: "Routes & itineraries", value: 120, suffix: "+" },
+  { label: "Guides & mountain crew", value: 340, suffix: "+" },
+  { label: "Years on the ground", value: 15, suffix: "" },
 ];
 
 export default function StatsSection() {
   return (
-    <section className="relative py-24 overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0">
-        <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1600&q=80"
-          alt="" className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/70 to-black/60" />
+    <section className="wtp-band">
+      <div
+        className="absolute inset-0"
+        aria-hidden="true"
+        style={{ opacity: 0.18 }}
+      >
+        <img
+          src={asset("/photos/giraffe-pair.jpg")}
+          alt=""
+          className="w-full h-full object-cover"
+          loading="lazy"
+        />
       </div>
 
-      <div className="relative z-10 container mx-auto px-6">
-        <div className="text-center mb-16">
-          <p className="text-[#D4975C] font-semibold text-sm tracking-widest uppercase mb-3">Our Impact</p>
-          <h2 className="font-display text-4xl sm:text-5xl font-black text-white">
-            Trusted by Thousands
-            <br />
-            <span className="italic text-[#D4975C]">of Explorers</span>
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-          {STATS.map(stat => (
-            <div key={stat.label} className="text-center glass rounded-3xl p-8">
-              <div className="font-display text-4xl sm:text-5xl font-black text-white mb-2">
-                <Counter target={stat.value} suffix={stat.suffix} />
-              </div>
-              <p className="text-white/60 font-medium">{stat.label}</p>
+      <div className="relative" style={{ padding: "60px clamp(20px, 4vw, 40px) 66px" }}>
+        <div className="wtp-section-inner">
+          <div className="wtp-intro">
+            <p className="wtp-kicker" style={{ color: "var(--wtp-secondary)" }}>Our impact</p>
+            <h2 className="wtp-heading" style={{ color: "#fff" }}>Trusted by thousands of explorers</h2>
+            <div className="wtp-ornament" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6}>
+                <circle cx="12" cy="12" r="9" />
+                <path d="m15.5 8.5-2 5-5 2 2-5 5-2Z" strokeLinejoin="round" />
+              </svg>
             </div>
-          ))}
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-px mt-10" style={{ background: "rgba(255,255,255,.14)" }}>
+            {STATS.map(stat => (
+              <div key={stat.label} className="text-center" style={{ background: "var(--wtp-primary)", padding: "34px 18px" }}>
+                <div
+                  style={{
+                    color: "var(--wtp-secondary)",
+                    fontFamily: "var(--font-heading)",
+                    fontSize: "clamp(28px, 3.4vw, 42px)",
+                    fontWeight: 800,
+                    letterSpacing: "-1px",
+                    lineHeight: 1.1,
+                  }}
+                >
+                  <Counter target={stat.value} suffix={stat.suffix} />
+                </div>
+                <p
+                  style={{
+                    margin: "10px 0 0",
+                    color: "rgba(255,255,255,.76)",
+                    fontFamily: "var(--font-heading)",
+                    fontSize: 10,
+                    fontWeight: 800,
+                    letterSpacing: "1.8px",
+                    textTransform: "uppercase",
+                  }}
+                >
+                  {stat.label}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

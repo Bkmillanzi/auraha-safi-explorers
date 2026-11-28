@@ -1,69 +1,122 @@
 "use client";
 import { useState } from "react";
-import { Button } from "@heroui/react";
+import { asset } from "@/lib/basePath";
+import { inquiryLink } from "@/lib/features";
 
 export default function NewsletterSection() {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
   return (
-    <section className="py-24 bg-base-100">
-      <div className="container mx-auto px-6">
-        <div className="relative rounded-[3rem] overflow-hidden bg-gradient-to-br from-amber-500 via-orange-500 to-teal-500 p-1">
-          <div className="rounded-[2.8rem] bg-gradient-to-br from-slate-900 to-slate-800 px-8 py-16 sm:p-20 relative overflow-hidden">
-            {/* Decorative blobs */}
-            <div className="absolute -top-20 -right-20 w-64 h-64 bg-amber-500/20 rounded-full blur-3xl" />
-            <div className="absolute -bottom-20 -left-20 w-64 h-64 bg-teal-500/20 rounded-full blur-3xl" />
+    <section className="wtp-band">
+      <div style={{ padding: "0 0 0" }}>
+        <div className="wtp-band-grid">
+          {/* Overlapping image pair */}
+          <div className="relative hidden lg:block" style={{ minHeight: 440 }}>
+            <img
+              src={asset("/photos/elephant-herd.jpg")}
+              alt="An elephant family in the woodland"
+              className="absolute object-cover"
+              style={{ left: "6%", top: 40, width: "46%", height: 360, border: "6px solid var(--wtp-secondary)" }}
+              loading="lazy"
+            />
+            <img
+              src={asset("/photos/caracal.jpg")}
+              alt="A caracal resting in long grass"
+              className="absolute object-cover"
+              style={{ left: "40%", top: 96, width: "48%", height: 330, boxShadow: "0 18px 40px rgba(0,0,0,.35)" }}
+              loading="lazy"
+            />
+          </div>
 
-            <div className="relative z-10 max-w-2xl mx-auto text-center">
-              <div className="inline-flex items-center gap-2 bg-amber-500/20 text-amber-300 px-4 py-2 rounded-full text-sm font-medium mb-6">
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          {/* Copy + signup */}
+          <div style={{ padding: "60px clamp(20px, 6vw, 72px) 66px" }}>
+            <p className="wtp-kicker" style={{ color: "var(--wtp-secondary)" }}>Travel notes</p>
+            <h2 className="wtp-heading" style={{ color: "#fff", textAlign: "left" }}>
+              Combine trekking &amp; safari
+            </h2>
+            <div className="wtp-rule" />
+
+            <p
+              className="wtp-dropcap"
+              style={{
+                margin: "20px 0 0",
+                color: "rgba(255,255,255,.88)",
+                fontFamily: "var(--font-heading)",
+                fontSize: 13,
+                lineHeight: 1.9,
+              }}
+            >
+              Add the Serengeti, Ngorongoro, Tarangire or Zanzibar to your climb. Tell us how
+              many days you have, what you want to see and how you like to travel, and we
+              will build the route around you.
+            </p>
+
+            <p
+              style={{
+                margin: "18px 0 0",
+                color: "rgba(255,255,255,.7)",
+                fontFamily: "var(--font-heading)",
+                fontSize: 12,
+                lineHeight: 1.85,
+              }}
+            >
+              Or join the mailing list for seasonal migration timing, quieter routes and
+              early-release itineraries — roughly once a month, never more.
+            </p>
+
+            {submitted ? (
+              <div
+                className="mt-8 flex items-center gap-3"
+                style={{ padding: "16px 20px", border: "1px solid rgba(255,255,255,.2)", background: "rgba(255,255,255,.06)" }}
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="var(--wtp-secondary)" strokeWidth={2} style={{ width: 20, height: 20, flex: "0 0 20px" }}>
+                  <path d="m5 13 4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
-                Travel Inspiration Weekly
+                <p style={{ margin: 0, color: "#fff", fontFamily: "var(--font-heading)", fontSize: 12, letterSpacing: ".6px" }}>
+                  You are on the list. Karibu — welcome aboard.
+                </p>
               </div>
+            ) : (
+              <form
+                className="mt-8 flex flex-col sm:flex-row gap-3"
+                onSubmit={e => {
+                  e.preventDefault();
+                  if (email) setSubmitted(true);
+                }}
+              >
+                <input
+                  value={email}
+                  onChange={e => setEmail(e.target.value)}
+                  type="email"
+                  required
+                  placeholder="Your email address"
+                  aria-label="Your email address"
+                  style={{
+                    flex: 1,
+                    minWidth: 0,
+                    padding: "13px 16px",
+                    border: "1px solid rgba(255,255,255,.28)",
+                    background: "rgba(255,255,255,.06)",
+                    color: "#fff",
+                    fontFamily: "var(--font-heading)",
+                    fontSize: 12,
+                    outline: "none",
+                  }}
+                />
+                <button type="submit" className="wtp-btn wtp-btn--light wtp-btn--lg">
+                  Subscribe
+                </button>
+              </form>
+            )}
 
-              <h2 className="font-display text-4xl sm:text-5xl font-black text-white mb-4">
-                Get Exclusive Deals
-                <br />
-                <span className="italic text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-teal-400">
-                  Before Anyone Else
-                </span>
-              </h2>
-              <p className="text-white/60 text-lg mb-10">
-                Join 12,000+ explorers receiving Tanzania travel tips, early-bird safari packages, and hidden gem discoveries every week.
-              </p>
-
-              {submitted ? (
-                <div className="glass rounded-2xl px-8 py-6 text-center">
-                  <div className="w-14 h-14 bg-teal-500/20 rounded-full flex items-center justify-center mx-auto mb-3">
-                    <svg className="w-7 h-7 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                  </div>
-                  <p className="text-white font-bold text-lg">You&apos;re in!</p>
-                  <p className="text-white/60 text-sm mt-1">Welcome to the Auraha Safi Explorers family.</p>
-                </div>
-              ) : (
-                <div className="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
-                  <input
-                    value={email}
-                    onChange={e => setEmail(e.target.value)}
-                    type="email"
-                    placeholder="Enter your email address"
-                    className="flex-1 glass text-white placeholder-white/40 rounded-2xl px-5 py-4 outline-none focus:ring-2 focus:ring-amber-400/50 text-sm"
-                  />
-                  <Button
-                    onPress={() => { if (email) setSubmitted(true); }}
-                    className="bg-gradient-to-r from-amber-500 to-amber-600 text-white font-bold shadow-lg shadow-amber-500/40 rounded-2xl px-8 py-4 h-auto"
-                    size="lg"
-                  >
-                    Subscribe
-                  </Button>
-                </div>
-              )}
-
-              <p className="text-white/30 text-xs mt-4">No spam, ever. Unsubscribe anytime.</p>
+            <div className="mt-6">
+              <a {...inquiryLink("a combined trek and safari")} className="wtp-hero-cta" style={{ marginTop: 0 }}>
+                Plan a combined journey
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </a>
             </div>
           </div>
         </div>

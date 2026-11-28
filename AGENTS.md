@@ -213,3 +213,54 @@ git checkout design-2026-11-16-full      # the full site before anything was hid
   It composes a message and hands it to WhatsApp. If you ever add a real
   backend, do not reintroduce a form that silently discards enquiries while
   telling the visitor they were received.
+
+---
+
+## Pages and routing
+
+The site is no longer a single page with hash anchors. Every section also has a
+real route, because `/#faqs` reads as a template and `/faqs` reads as a site:
+
+| Route | Built file | What it shows |
+| --- | --- | --- |
+| `/` | `out/index.html` | the full one-page tour, each block ending in an "Explore all …" button |
+| `/tanzania` | `out/tanzania.html` | about Tanzania, plus why travel with us |
+| `/safari-packages` | `out/safari-packages.html` | the package carousel and day trips |
+| `/safari-styles` | `out/safari-styles.html` | lodge and camp styles |
+| `/experiences` | `out/experiences.html` | day trips and short experiences |
+| `/why-us` | `out/why-us.html` | standards, fleet, crews, the numbers |
+| `/stories` | `out/stories.html` | traveller stories |
+| `/faqs` | `out/faqs.html` | the numbered accordion |
+| `/plan` | `out/plan.html` | the trip planner (the primary call to action) |
+| `/destinations` | `out/destinations.html` | behind `SHOW_DESTINATIONS`; 404s while off |
+
+`output: "export"` writes `faqs.html`, not `faqs/index.html`, and **the nginx
+vhost already resolves that** — `try_files $uri $uri.html $uri/ =404` picks up
+the `.html`. GitHub Pages serves extensionless URLs the same way. Do not add
+`trailingSlash` to `next.config.ts`; it would change every URL to `/faqs/`.
+
+`lib/features.ts` exports `ROUTES`. The navigation, the footer and every call
+to action read from it — add a page there, not as a literal string.
+
+Sections are shared between the home page and their own page, so each one takes
+`hideHeading` (the page banner already carries the title) and `moreHref` /
+`moreLabel` (the home page's "Explore all …" button).
+
+## Photography
+
+`public/photos/` holds the client's own photographs, resized to 1600px and
+re-encoded at quality 68 (`sips -Z 1600 -s format jpeg -s formatOptions 68`).
+They are theirs to use. Reference them through `asset()` like any other local
+image.
+
+Three images are still stock, all of them coast shots we have no replacement
+for: the Zanzibar day trip, the Zanzibar destination card and the Zanzibar
+traveller story. Swap them the moment the client sends coast photography.
+
+## A note on aurahasafi.com DNS
+
+As of 28 Nov 2026 `aurahasafi.com` resolves to `18.236.27.87` and
+`44.232.4.155` — AWS parking addresses, not the Contabo VPS, which is
+`207.180.251.63` (`varlecon.com` still points there). HTTPS to the domain times
+out. Until the A records point back at the VPS, the rsync step above cannot
+run and the domain serves nothing.
