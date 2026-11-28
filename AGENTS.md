@@ -1,0 +1,215 @@
+# Agent guide — deploying this site
+
+Auraha Safi Explorers is a **Next.js static export**. There is no server, no
+API, no database. `npm run build` writes a folder of plain files to `out/`, and
+deploying means copying that folder somewhere.
+
+The site is live in **two** places. They are built differently. Mixing them up
+is the single most common way to break this site, so read the basePath rule
+before you deploy anything.
+
+| Target | URL | How it deploys | Who triggers it |
+| --- | --- | --- | --- |
+| **The real site** | https://aurahasafi.com | `rsync` from your machine | you, manually |
+| GitHub Pages | https://bkmillanzi.github.io/auraha-safi-explorers/ | `.github/workflows/deploy.yml` | automatic on every push to `main` |
+
+---
+
+## The basePath rule — read this first
+
+`next.config.ts` reads an environment variable:
+
+```ts
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+```
+
+* **Unset** → links and assets are root-relative (`/logo.png`). Correct for **aurahasafi.com**.
+* **`/auraha-safi-explorers`** → everything is prefixed. Correct for **GitHub Pages**, which serves from a sub-path.
+
+So:
+
+> **A build made for one target is broken on the other.** Deploy a Pages build
+> to the domain and every image, stylesheet and script 404s. This is what
+> caused the "the logo is broken" bug.
+
+A plain local `npm run build` has the variable unset, which is what the domain
+needs. **Never set `NEXT_PUBLIC_BASE_PATH` when building for aurahasafi.com**,
+and never copy the Pages artifact to the VPS. Only the GitHub Actions workflow
+sets it.
+
+### A related trap when writing code
+
+`images: { unoptimized: true }` makes `next/image` emit `src` **verbatim** — it
+does *not* prepend `basePath`. Any new image path must go through the helper:
+
+```tsx
+import { asset } from "@/lib/basePath";
+
+<img src={asset("/safari.jpg")} />   // correct on both targets
+<img src="/safari.jpg" />            // breaks on GitHub Pages
+```
+
+---
+
+## Deploying to aurahasafi.com
+
+Run everything from the project root: `~/Documents/apps/auraha-safi-explorers`.
+
+### 1. Build
+
+```bash
+npm run build
+```
+
+Do not continue unless this prints `✓ Compiled successfully` and generates the
+static pages. A failed build leaves a **stale or partial `out/`**, and step 3
+deletes whatever is on the server that is not in `out/`.
+
+### 2. Check the build before you ship it
+
+```bash
+test -s out/index.html && find out -type f | wc -l && du -sh out
+```
+
+Expect `out/index.html` to exist and roughly **50 files / ~10 MB**. If the
+count is near zero, stop — `rsync --delete` would wipe the live site.
+
+Confirm you did not accidentally build for Pages:
+
+```bash
+grep -c '"/auraha-safi-explorers/' out/index.html
+```
+
+This must print `0`. Anything else means `NEXT_PUBLIC_BASE_PATH` leaked into
+your shell; unset it and rebuild.
+
+### 3. Upload
+
+```bash
+rsync -avz --delete out/ root@aurahasafi.com:/var/www/aurahasafi.com/
+```
+
+Note the details — they matter:
+
+* **The trailing slash on `out/`** copies the *contents* of the folder. Without
+  it you get `/var/www/aurahasafi.com/out/` and the site 404s.
+* **`--delete`** removes server files that no longer exist in `out/`. This is
+  what keeps renamed chunks from piling up, and it is also why steps 1 and 2
+  are not optional.
+* Run it **from your Mac**, not on the VPS. Running it on the server points
+  `out/` at a path that does not exist there; rsync then aborts before
+  transferring, which is harmless but does nothing.
+
+If SSH refuses with `Permission denied (publickey,password)`, the key has a
+passphrase and the agent is empty:
+
+```bash
+ssh-add
+```
+
+### 4. Verify it is actually live
+
+```bash
+curl -sI https://aurahasafi.com | head -1
+curl -s https://aurahasafi.com | grep -o '<title>[^<]*</title>'
+```
+
+Then check whatever you changed is really there, for example:
+
+```bash
+curl -s https://aurahasafi.com | grep -c 'Plan My Safari'
+```
+
+Browsers cache hard. When something looks unchanged, re-check with a
+cache-buster (`https://aurahasafi.com/?v=2`) before concluding the deploy
+failed — this has caused a false alarm before.
+
+---
+
+## Deploying to GitHub Pages
+
+Nothing to do. `.github/workflows/deploy.yml` runs on every push to `main`,
+builds with `NEXT_PUBLIC_BASE_PATH: "/auraha-safi-explorers"`, and publishes.
+
+**Be aware that pushing to `main` publishes to the internet.** If you are
+pushing work that is not meant to be public yet, push a branch instead.
+
+Pages and the domain drift apart whenever you push without rsyncing, or rsync
+without pushing. Keep them in step, or decide to retire one.
+
+---
+
+## The server
+
+A Contabo VPS at `varlecon.com` / `aurahasafi.com`, which also hosts other
+things. **Do not restart Docker, change unrelated nginx vhosts, or reboot
+without asking** — mailcow lives on this box.
+
+| What | Where |
+| --- | --- |
+| This site's files | `/var/www/aurahasafi.com/` |
+| This site's nginx vhost | `/etc/nginx/sites-available/aurahasafi.com` |
+| TLS | Let's Encrypt via `certbot --nginx`, auto-renewing |
+| Also on the box | `varlecon.com`, and mailcow behind nginx on `127.0.0.1:8080` / `8443` |
+
+The vhost already handles extensionless URLs produced by the static export:
+
+```nginx
+location / { try_files $uri $uri.html $uri/ =404; }
+error_page 404 /404.html;
+```
+
+You should not need to touch nginx to deploy. If you do change it:
+
+```bash
+nginx -t && systemctl reload nginx
+```
+
+Known wart: there are **duplicate `server_name varlecon.com` blocks**, and
+nginx silently ignores one. Unrelated to this site, but do not be surprised.
+
+---
+
+## Feature switches
+
+`lib/features.ts` holds visibility switches. Sections are **hidden, not
+deleted** — the component stays in `components/`. Flip a switch to `true` and
+it returns.
+
+```ts
+export const SHOW_TRIP_PLANNER = true;   // "Plan My Safari", the primary CTA
+export const SHOW_DESTINATIONS = false;  // hidden 16 Nov 2026 at the client's request
+```
+
+When you hide a section, **repoint or remove every link into it**, or those
+anchors become buttons that do nothing. `inquiryLink()` and `destinationsHref`
+in the same file exist for exactly this.
+
+`inquiryLinkPlain` is the variant without `onClick`, for **Server Components**.
+`Footer.tsx` is one; React refuses to pass event handlers across that boundary
+and the build fails with *"Event handlers cannot be passed to Client Component
+props"* if you use the wrong one.
+
+---
+
+## Restoring an earlier design
+
+```bash
+git tag -n1                              # list design snapshots
+git checkout design-2026-11-16-full      # the full site before anything was hidden
+```
+
+`backup/design-2026-11-16-full` is the same snapshot as a branch.
+
+---
+
+## Known issues
+
+* **`out/freepik__...png` is 7.3 MB** — a 2688×1536 hero PNG, about 75% of the
+  whole site's weight. Every visitor downloads it. Converting it to WebP is the
+  largest available performance win and has not been done.
+* `logo.png` is 5456×3360, far larger than it renders.
+* The contact form does **not** post anywhere — it cannot, on a static export.
+  It composes a message and hands it to WhatsApp. If you ever add a real
+  backend, do not reintroduce a form that silently discards enquiries while
+  telling the visitor they were received.
