@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "deploy": "bash scripts/deploy.sh",
-    "admin:pin": "node scripts/admin-pin.mjs"
+    "admin:pin": "node scripts/admin-pin.mjs",
+    "server:pin": "node scripts/server-pin.mjs",
+    "server:dev": "node server/index.mjs"
   },
   "dependencies": {
     "@heroui/react": "^2.8.10",

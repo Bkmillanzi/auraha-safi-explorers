@@ -12,21 +12,17 @@ of the site.
 
 ## Your PIN
 
-Opening the editor needs a PIN — a few digits, like a bank card. Whoever looks
-after your website will give you one and set your computer up the first time.
+Go to **aurahasafi.com/admin** and enter your PIN. That is the whole of it —
+there is nothing else to set up, and it works on any computer, tablet or phone.
 
-After that the editor asks for the PIN **once a day**. Enter it in the morning
-and it stays open until the end of the day; tomorrow it asks again. Closing
-the browser also ends it, so on a shared or borrowed computer, close the window
-when you are finished.
+The editor asks for the PIN **once a day**. Enter it in the morning and it
+stays open until the end of the day; tomorrow it asks again. Closing the
+browser ends it too, so on a shared or borrowed device, close the window when
+you are finished.
 
-Ten wrong tries and the computer locks itself out and has to be set up again.
-A forgotten PIN cannot be looked up by anybody — ask for a new one rather than
-guessing.
-
-If you ever open the editor and it says *this computer has not been set up for
-editing yet*, you are on a different computer or browser from usual. Nothing is
-wrong and nothing is lost; it just needs setting up once more.
+Five wrong tries and it stops accepting the PIN for fifteen minutes. That is
+there to keep other people out, not you — wait, and try again. A forgotten PIN
+cannot be looked up by anyone; ask for a new one.
 
 ## Making a change
 
@@ -50,18 +46,15 @@ not saved it yet.
 
 ## Publishing
 
-**Save**, top right. Everything you changed is recorded in one go, and nothing
-is lost from that moment on.
+**Save and publish**, top right. Everything you changed goes out together.
 
-Your change does not appear on the live site straight away. Publishing is a
-separate step your developer runs, so tell them once you have saved and they
-will put it live. Once it is up, refresh — and if the page still looks the
-same, add `?x=1` to the web address to get past the browser's cache.
+It takes about a minute. You will see it working — *rebuilding the site*, then
+*publishing* — and then a green line saying it is live. Refresh the website to
+see it; if it still looks the same, add `?x=1` to the end of the web address to
+get past your browser's memory of the old page.
 
-Closing the tab with unsaved changes will prompt first. Nothing is recorded
-until Save is pressed.
-
----
+Closing the tab with unsaved changes will warn you first. Nothing goes out
+until you press the button.
 
 ## Two things worth knowing
 

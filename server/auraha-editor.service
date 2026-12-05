@@ -1,0 +1,36 @@
+# /etc/systemd/system/auraha-editor.service
+#
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now auraha-editor
+#   sudo systemctl status auraha-editor
+#   journalctl -u auraha-editor -f
+
+[Unit]
+Description=Auraha Safi site editor
+After=network.target
+
+[Service]
+Type=simple
+# NOT root. This is the only thing on this box listening for the public, and
+# the box also runs mailcow. It needs exactly two directories and nothing else.
+User=auraha
+Group=auraha
+WorkingDirectory=/srv/auraha-site
+EnvironmentFile=/srv/auraha-site/server/.env
+ExecStart=/usr/bin/node /srv/auraha-site/server/index.mjs
+Restart=on-failure
+RestartSec=5
+
+# Keep it boxed in
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+ReadWritePaths=/srv/auraha-site /var/www/aurahasafi.com
+
+[Install]
+WantedBy=multi-user.target

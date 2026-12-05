@@ -6,6 +6,7 @@ import { PUBLISH_IS_AUTOMATIC, SAVED_MESSAGE, SECTIONS, type SectionSchema } fro
 import { FieldInput } from "@/components/admin/Fields";
 import Preview from "@/components/admin/Previews";
 import type { PreparedImage } from "@/lib/adminImage";
+import * as api from "@/lib/adminApi";
 import { checkToken, commitFiles, explain, readFile } from "@/lib/github";
 import {
   endSession,
@@ -30,6 +31,12 @@ export default function AdminPage() {
   const [connectError, setConnectError] = useState<string | null>(null);
   /** "setup" on a new device, "locked" once a token is stored here. */
   const [phase, setPhase] = useState<"starting" | "needsSetup" | "setup" | "locked">("starting");
+  /**
+   * "server" when the editor service on the VPS answers — she signs in with a
+   * PIN and nothing is kept on her device. "github" is the older way, a token
+   * sealed in this browser, used when the service is not there.
+   */
+  const [mode, setMode] = useState<"unknown" | "server" | "github">("unknown");
 
   const [draft, setDraft] = useState<Draft>({});
   const [original, setOriginal] = useState<Draft>({});
@@ -49,13 +56,48 @@ export default function AdminPage() {
   /* ---------------------------------------------------------------- connect */
 
   useEffect(() => {
-    const open = resumeSession();
-    if (open) {
-      connect(open, true);
-      return;
-    }
-    setPhase(hasVault() ? "locked" : "needsSetup");
+    (async () => {
+      if (await api.serverIsAvailable()) {
+        setMode("server");
+        try {
+          const who = await api.session();
+          if (who.signedIn) {
+            await loadFromServer();
+            return;
+          }
+        } catch {
+          /* fall through to the PIN box */
+        }
+        setPhase("locked");
+        return;
+      }
+
+      setMode("github");
+      const open = resumeSession();
+      if (open) {
+        connect(open, true);
+        return;
+      }
+      setPhase(hasVault() ? "locked" : "needsSetup");
+    })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  /** Content comes from the service, which reads the files it will later write. */
+  const loadFromServer = useCallback(async () => {
+    setLoading(true);
+    setLoadError(null);
+    try {
+      const all = await api.content();
+      setDraft(all);
+      setOriginal(structuredClone(all));
+      setToken("server");
+      setAccount("PIN");
+    } catch (e) {
+      setLoadError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
   async function connect(candidate: string, quiet = false) {
@@ -105,6 +147,11 @@ export default function AdminPage() {
     setConnecting(true);
     setConnectError(null);
     try {
+      if (mode === "server") {
+        await api.signIn(pin);
+        await loadFromServer();
+        return;
+      }
       const recovered = await unlock(pin);
       await connect(recovered);
     } catch (e) {
@@ -116,13 +163,14 @@ export default function AdminPage() {
   }
 
   function signOut() {
+    if (mode === "server") api.signOut().catch(() => {});
     endSession();
     setToken(null);
     setAccount(null);
     setDraft({});
     setOriginal({});
     setStaged({});
-    setPhase(hasVault() ? "locked" : "needsSetup");
+    setPhase(mode === "server" || hasVault() ? "locked" : "needsSetup");
   }
 
   /** Throw away the stored token so this device starts over. */
@@ -225,13 +273,21 @@ export default function AdminPage() {
       const summary = [names.join(", "), pictures ? `${pictures} picture${pictures === 1 ? "" : "s"}` : null]
         .filter(Boolean)
         .join(" · ");
+      const message = `Update ${summary || "site content"}`;
 
-      await commitFiles(
-        token,
-        files,
-        `Update ${summary || "site content"}\n\nEdited from /admin.`,
-        step => setSaving(step),
-      );
+      if (mode === "server") {
+        // The service writes, rebuilds and publishes. It answers at once with
+        // a job and we follow along, so nothing hangs on a long request.
+        const { job } = await api.save(files, message);
+        setSaving("Sending");
+        await api.waitForPublish(job, text => setSaving(text));
+        setOriginal(structuredClone(draft));
+        setStaged({});
+        setSaved("Published. Your change is on the website now — refresh it to see.");
+        return;
+      }
+
+      await commitFiles(token, files, `${message}\n\nEdited from /admin.`, step => setSaving(step));
 
       setOriginal(structuredClone(draft));
       setStaged({});
@@ -254,7 +310,7 @@ export default function AdminPage() {
       );
     }
     if (phase === "locked") {
-      return <Unlock onUnlock={unlockDevice} onForget={forgetDevice} busy={connecting} error={connectError} />;
+      return <Unlock onUnlock={unlockDevice} onForget={forgetDevice} busy={connecting} error={connectError} viaServer={mode === "server"} />;
     }
     if (phase === "setup") {
       return <SetUp onSetUp={setUpDevice} busy={connecting} error={connectError} onBack={() => setPhase("needsSetup")} />;
@@ -296,7 +352,7 @@ export default function AdminPage() {
           {dirty && <span className="adm-dirty">{changedSections.length} section{changedSections.length === 1 ? "" : "s"} changed</span>}
           {saving && <span className="adm-note">{saving}…</span>}
           <button type="button" className="adm-btn adm-btn--primary" onClick={save} disabled={!dirty || Boolean(saving)}>
-            {saving ? "Saving…" : PUBLISH_IS_AUTOMATIC ? "Save and publish" : "Save"}
+            {saving ? "Saving…" : mode === "server" || PUBLISH_IS_AUTOMATIC ? "Save and publish" : "Save"}
           </button>
           <button type="button" className="adm-btn adm-btn--quiet" onClick={signOut}>Lock</button>
         </div>
@@ -534,7 +590,14 @@ function Unlock({
   onForget,
   busy,
   error,
-}: Readonly<{ onUnlock: (pin: string) => void; onForget: () => void; busy: boolean; error: string | null }>) {
+  viaServer,
+}: Readonly<{
+  onUnlock: (pin: string) => void;
+  onForget: () => void;
+  busy: boolean;
+  error: string | null;
+  viaServer: boolean;
+}>) {
   const [pin, setPin] = useState("");
 
   return (
@@ -570,11 +633,15 @@ function Unlock({
         <p className="adm-fineprint">
           Forgotten your PIN? It cannot be looked up — ask whoever looks after the
           website for a new one.
-          <br />
-          <br />
-          <button type="button" className="adm-linkish" onClick={onForget}>
-            Start this computer over
-          </button>
+          {!viaServer && (
+            <>
+              <br />
+              <br />
+              <button type="button" className="adm-linkish" onClick={onForget}>
+                Start this computer over
+              </button>
+            </>
+          )}
         </p>
       </div>
     </main>

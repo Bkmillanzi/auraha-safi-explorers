@@ -406,3 +406,35 @@ that needs a save endpoint on the VPS: a PIN checked server-side instead of a
 token held client-side. The content is plain JSON, so it is a contained change
 — but it is a server to write and secure, which is the trade being made by not
 doing it.
+
+## The editor service on the VPS
+
+`server/` holds a small zero-dependency Node service that runs on the VPS. It
+is what lets the owner sign in with a PIN alone: the PIN is checked server
+side, which the static site could never do. `server/README.md` is the install.
+
+With it running, `/admin` detects it (`GET /api/session`) and switches: PIN
+sign-in, content read from the server's checkout, and Save writes, rebuilds and
+publishes in about a minute. Without it, `/admin` falls back to the GitHub
+token sealed in the browser, so both ways keep working and local development
+needs no server.
+
+Things worth knowing before changing it:
+
+- It runs as **`auraha`, not root**, with a systemd sandbox that gives it
+  `/srv/auraha-site` and `/var/www/aurahasafi.com` and nothing else. It is the
+  only thing on that box listening for the public, and the box runs mailcow.
+- It will only write `content/*.json` and `public/photos/uploads/*`. Paths are
+  checked against that list; `..` and absolute paths are refused.
+- Saving returns a job id immediately and the editor polls. Do not make it
+  synchronous — nginx would time out mid-build.
+- Sessions are signed cookies, HttpOnly + Secure + SameSite=Strict, expiring at
+  local midnight. There is no session table, so a restart does not sign her
+  out. Changing `SESSION_SECRET` does, which is the panic button.
+- Five wrong PINs locks that address out for fifteen minutes.
+- `GITHUB_TOKEN` is optional. Set, every save is also a commit pushed to
+  GitHub, which is the undo history. Unset, publishing still works and her
+  edits live only in `/srv/auraha-site` — **so pull or copy them before you
+  rsync over the site**, or you will overwrite her work.
+
+`npm run server:pin` makes her PIN and the two `.env` lines.
