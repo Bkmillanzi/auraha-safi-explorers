@@ -20,9 +20,10 @@ stays open until the end of the day; tomorrow it asks again. Closing the
 browser ends it too, so on a shared or borrowed device, close the window when
 you are finished.
 
-Five wrong tries and it stops accepting the PIN for fifteen minutes. That is
-there to keep other people out, not you — wait, and try again. A forgotten PIN
-cannot be looked up by anyone; ask for a new one.
+Eight wrong tries and it stops accepting the PIN for fifteen minutes — even
+the right one. That is there to keep other people out, not you. Wait the
+fifteen minutes and try again, or ask your developer to clear it straight
+away. A forgotten PIN cannot be looked up by anyone; ask for a new one.
 
 ## Making a change
 

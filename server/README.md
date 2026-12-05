@@ -81,7 +81,21 @@ curl -s https://aurahasafi.com/api/session
 | Sign her out everywhere, now | Change `SESSION_SECRET` and restart |
 | Stop all editing | `systemctl stop auraha-editor`. The website stays up; only the editor goes away |
 | See what it is doing | `journalctl -u auraha-editor -f` |
+| Clear a wrong-PIN lockout now | `systemctl restart auraha-editor` — the counter is in memory |
 | Undo a bad edit | `cd /srv/auraha-site && git log` — if `GITHUB_TOKEN` is set, every save is a commit |
+
+## The wrong-PIN lockout
+
+Eight wrong tries from one address and that address waits fifteen minutes.
+Two things to know about it:
+
+- It counts **per IP address**, and everyone behind one office router or phone
+  shares an address. Testing the login with a wrong PIN from your own machine
+  uses up her tries.
+- Once locked out, even the right PIN is refused until the wait is over. The
+  message says so, but it reads like the PIN is wrong when it is not.
+
+`systemctl restart auraha-editor` clears it immediately.
 
 ## What it will and will not write
 
