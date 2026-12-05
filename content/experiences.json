@@ -1,0 +1,52 @@
+{
+  "kicker": "Tanzania, your way",
+  "title": "Day trips & short experiences",
+  "lede": "Make the most of a spare day. Explore the hills around Arusha, step into the crater for a single unforgettable morning, or add a cultural afternoon to a longer journey.",
+  "items": [
+    {
+      "id": 1,
+      "title": "Great Migration game drive",
+      "location": "Serengeti",
+      "image": "/photos/game-drive-elephants.jpg",
+      "duration": "Full day",
+      "text": "A sunrise-to-dusk drive through the Seronera valley, following the herds and the predators that shadow them.",
+      "group": "2–6 guests"
+    },
+    {
+      "id": 2,
+      "title": "Kilimanjaro summit trek",
+      "location": "Kilimanjaro NP",
+      "image": "/freepik__a-shirtless-male-hiker-standing-on-a-rocky-cliff-e__42742.png",
+      "duration": "7–9 days",
+      "text": "Climb through five climate zones to Uhuru Peak with a fair-wage mountain crew and a careful acclimatisation plan.",
+      "group": "2–8 guests"
+    },
+    {
+      "id": 3,
+      "title": "Zanzibar dhow sunset cruise",
+      "location": "Zanzibar",
+      "image": "https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?w=900&q=80",
+      "duration": "3 hours",
+      "text": "Sail out of Stone Town on a wooden dhow as the light goes gold over the channel, with fruit and fresh coconut aboard.",
+      "group": "2–10 guests"
+    },
+    {
+      "id": 4,
+      "title": "Ngorongoro crater day trip",
+      "location": "Arusha region",
+      "image": "/photos/elephant-close.jpg",
+      "duration": "Full day",
+      "text": "An early start from Arusha, a descent onto the crater floor and a picnic lunch beside the hippo pool.",
+      "group": "2–7 guests"
+    },
+    {
+      "id": 5,
+      "title": "Maasai village visit",
+      "location": "Arusha",
+      "image": "/photos/caracal.jpg",
+      "duration": "4 hours",
+      "text": "Time in a working boma with a local host: cattle, beadwork, song and an honest conversation about daily life.",
+      "group": "2–12 guests"
+    }
+  ]
+}

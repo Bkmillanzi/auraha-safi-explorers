@@ -1,0 +1,43 @@
+{
+  "kicker": "The journey matters",
+  "title": "Travel Tanzania with us",
+  "lede": "In Swahili, raha safi means pure, untainted joy. We don't sell packages off a shelf â we plan seamless, safe and personal East African journeys, and we stand behind every detail of them.",
+  "items": [
+    {
+      "icon": "shield",
+      "title": "AMREF Flying Doctors included",
+      "description": "Every traveller is covered for emergency aero-medical evacuation across Tanzania's remote national parks. Safety is not an optional extra.",
+      "badge": "Safety assured"
+    },
+    {
+      "icon": "vehicle",
+      "title": "Custom 4x4 safari cruisers",
+      "description": "Modified Land Cruisers with pop-up photography roofs, guaranteed window seats, charging sockets, a 40 L fridge and proper binoculars.",
+      "badge": "The fleet standard"
+    },
+    {
+      "icon": "guide",
+      "title": "Native master guides",
+      "description": "TATO and KPSGA certified, born and raised here, with ten years or more in the field. Wildlife behaviourists, birders and warm Swahili hosts.",
+      "badge": "Local maestros"
+    },
+    {
+      "icon": "receipt",
+      "title": "Transparent, all-inclusive pricing",
+      "description": "No surprise fees at the gate. TANAPA permits, Ngorongoro crater vehicle fees, concession charges and 18% VAT are all written into the quote.",
+      "badge": "No hidden costs"
+    },
+    {
+      "icon": "heart",
+      "title": "Ethical mountain crews",
+      "description": "We follow KPAP fair-wage guidelines on Kilimanjaro and Meru: proper meals, warm gear, regulated load weights and fair pay for every porter.",
+      "badge": "KPAP aligned"
+    },
+    {
+      "icon": "clock",
+      "title": "A planner you can reach",
+      "description": "Direct WhatsApp contact with your safari designer in Arusha, from the first flight question to the last sunset in Zanzibar.",
+      "badge": "Personal touch"
+    }
+  ]
+}

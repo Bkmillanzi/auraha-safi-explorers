@@ -1,0 +1,20 @@
+{
+  "kicker": "Get to know the country",
+  "title": "Tanzania, from the plains to the peaks",
+  "paragraphs": [
+    "Tanzania is Africa's visual masterpiece: a country of extraordinary natural beauty and wildlife diversity. From the endless golden plains of the Serengeti to the snow-capped crown of Kilimanjaro and the turquoise spice beaches of Zanzibar, few places offer so much in a single journey.",
+    "Based in Arusha, we plan private wildlife safaris in the Serengeti, Ngorongoro Crater, Tarangire and Arusha National Park, alongside climbs on Kilimanjaro and Mount Meru — or a journey that brings both together around your dates."
+  ],
+  "ctaLabel": "Explore our journeys",
+  "regionBadge": "Northern Tanzania",
+  "mainImage": "/photos/giraffe-lakeside.jpg",
+  "mainImageAlt": "A giraffe beside a flooded lake in northern Tanzania",
+  "insetImage": "/photos/leopard-and-cub.jpg",
+  "insetImageAlt": "A leopard and her cub on the move",
+  "highlights": [
+    { "title": "Wildlife wonderland", "text": "Home to 20% of Africa's large mammals across 22 national parks and 38 protected game reserves." },
+    { "title": "Perfect climate", "text": "Warm weather year round, with distinct dry and green seasons for wildlife tracking and beach days." },
+    { "title": "Cultural richness", "text": "Over 120 ethnic groups with living traditions, including the Maasai and the Hadzabe of Lake Eyasi." },
+    { "title": "UNESCO sites", "text": "Seven World Heritage Sites, among them the Serengeti, Ngorongoro Crater and Mount Kilimanjaro." }
+  ]
+}

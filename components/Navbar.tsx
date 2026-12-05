@@ -5,6 +5,7 @@ import Image from "next/image";
 import { asset } from "@/lib/basePath";
 import { usePathname } from "next/navigation";
 import { SHOW_DESTINATIONS, inquiryLink, WHATSAPP_URL, ROUTES } from "@/lib/features";
+import site from "@/content/site.json";
 
 const NAV_LINKS = [
   { name: "Home", href: ROUTES.home },
@@ -38,7 +39,7 @@ export default function Navbar() {
           <Link href="/" className="wtp-header-logo">
             <Image
               src={asset("/logo.png")}
-              alt="Auraha Safi Explorers"
+              alt={site.brand}
               width={0}
               height={0}
               sizes="100vw"
@@ -46,8 +47,8 @@ export default function Navbar() {
               priority
             />
             <span className="wtp-header-wordmark">
-              <b>Auraha Safi</b>
-              <span>Explorers</span>
+              <b>{site.wordmarkTop}</b>
+              <span>{site.wordmarkBottom}</span>
             </span>
           </Link>
 
@@ -76,7 +77,7 @@ export default function Navbar() {
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} style={{ width: 14, height: 14 }}>
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
-              +255 658 402 886
+              {site.phone}
             </a>
 
             <a {...inquiryLink()} className="wtp-btn wtp-header-cta">
@@ -84,7 +85,7 @@ export default function Navbar() {
                 <path d="M4 5h16v14H4z" strokeLinecap="round" strokeLinejoin="round" />
                 <path d="m4 7 8 6 8-6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
-              Send an enquiry
+              {site.headerCtaLabel}
             </a>
 
             <button
@@ -130,7 +131,7 @@ export default function Navbar() {
                 className="wtp-btn wtp-btn--ghost"
                 onClick={() => setMenuOpen(false)}
               >
-                WhatsApp +255 658 402 886
+                WhatsApp {site.phone}
               </a>
               <a
                 {...inquiryLink()}
@@ -140,7 +141,7 @@ export default function Navbar() {
                 }}
                 className="wtp-btn"
               >
-                Send an enquiry
+                {site.headerCtaLabel}
               </a>
             </div>
           </div>

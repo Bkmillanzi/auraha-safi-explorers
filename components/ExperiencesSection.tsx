@@ -3,54 +3,10 @@ import SectionHeading from "@/components/SectionHeading";
 import { asset } from "@/lib/basePath";
 import SectionMore from "@/components/SectionMore";
 import { inquiryLink } from "@/lib/features";
+import content from "@/content/experiences.json";
+import type { Experience } from "@/content/types";
 
-const EXPERIENCES = [
-  {
-    id: 1,
-    title: "Great Migration game drive",
-    location: "Serengeti",
-    image: asset("/photos/game-drive-elephants.jpg"),
-    duration: "Full day",
-    text: "A sunrise-to-dusk drive through the Seronera valley, following the herds and the predators that shadow them.",
-    group: "2–6 guests",
-  },
-  {
-    id: 2,
-    title: "Kilimanjaro summit trek",
-    location: "Kilimanjaro NP",
-    image: asset("/freepik__a-shirtless-male-hiker-standing-on-a-rocky-cliff-e__42742.png"),
-    duration: "7–9 days",
-    text: "Climb through five climate zones to Uhuru Peak with a fair-wage mountain crew and a careful acclimatisation plan.",
-    group: "2–8 guests",
-  },
-  {
-    id: 3,
-    title: "Zanzibar dhow sunset cruise",
-    location: "Zanzibar",
-    image: "https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?w=900&q=80",
-    duration: "3 hours",
-    text: "Sail out of Stone Town on a wooden dhow as the light goes gold over the channel, with fruit and fresh coconut aboard.",
-    group: "2–10 guests",
-  },
-  {
-    id: 4,
-    title: "Ngorongoro crater day trip",
-    location: "Arusha region",
-    image: asset("/photos/elephant-close.jpg"),
-    duration: "Full day",
-    text: "An early start from Arusha, a descent onto the crater floor and a picnic lunch beside the hippo pool.",
-    group: "2–7 guests",
-  },
-  {
-    id: 5,
-    title: "Maasai village visit",
-    location: "Arusha",
-    image: asset("/photos/caracal.jpg"),
-    duration: "4 hours",
-    text: "Time in a working boma with a local host: cattle, beadwork, song and an honest conversation about daily life.",
-    group: "2–12 guests",
-  },
-];
+const items = content.items as Experience[];
 
 export default function ExperiencesSection({ moreHref, moreLabel, hideHeading }: Readonly<{ moreHref?: string; moreLabel?: string; hideHeading?: boolean }>) {
   return (
@@ -58,14 +14,14 @@ export default function ExperiencesSection({ moreHref, moreLabel, hideHeading }:
       <div className="wtp-section-inner">
         {!hideHeading && (
           <SectionHeading
-            kicker="Tanzania, your way"
-            title="Day trips & short experiences"
-            lede="Make the most of a spare day. Explore the hills around Arusha, step into the crater for a single unforgettable morning, or add a cultural afternoon to a longer journey."
+            kicker={content.kicker}
+            title={content.title}
+            lede={content.lede}
           />
         )}
 
         <div className="wtp-scroll-x mt-9">
-          {EXPERIENCES.map(exp => (
+          {items.map(exp => (
             <article key={exp.id} className="wtp-card shrink-0" style={{ width: 352, maxWidth: "86vw" }}>
               <div className="wtp-card-meta">
                 <div className="wtp-card-place">
@@ -85,7 +41,7 @@ export default function ExperiencesSection({ moreHref, moreLabel, hideHeading }:
               </div>
 
               <div className="wtp-card-photo">
-                <img src={exp.image} alt={exp.title} loading="lazy" />
+                <img src={asset(exp.image)} alt={exp.title} loading="lazy" />
                 <div className="wtp-card-shade" />
                 <h3>{exp.title}</h3>
               </div>

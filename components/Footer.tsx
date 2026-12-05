@@ -2,6 +2,7 @@ import Image from "next/image";
 import { asset } from "@/lib/basePath";
 import Link from "next/link";
 import { destinationsHref, inquiryLinkPlain, WHATSAPP_URL, INQUIRY_EMAIL, ROUTES } from "@/lib/features";
+import site from "@/content/site.json";
 
 export default function Footer() {
   return (
@@ -12,17 +13,13 @@ export default function Footer() {
           <div className="wtp-footer-card">
             <Image
               src={asset("/logo.png")}
-              alt="Auraha Safi Explorers"
+              alt={site.brand}
               width={0}
               height={0}
               sizes="100vw"
               style={{ height: "64px", width: "auto" }}
             />
-            <p>
-              Safaris and mountain journeys across northern Tanzania, from Kilimanjaro and
-              Mount Meru to the Serengeti, Ngorongoro and the Zanzibar coast — planned in
-              Arusha, run by people who live here.
-            </p>
+            <p>{site.blurb}</p>
             <div className="wtp-footer-social">
               <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8}>
@@ -84,11 +81,11 @@ export default function Footer() {
           </div>
           <div>
             <h5>Let&apos;s talk safari</h5>
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">+255 658 402 886</a>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">{site.phone}</a>
           </div>
           <div>
             <h5>Your journey, your way</h5>
-            <p style={{ margin: "0 0 12px", fontSize: 11.5, color: "rgba(255,255,255,.78)" }}>Arusha, Tanzania</p>
+            <p style={{ margin: "0 0 12px", fontSize: 11.5, color: "rgba(255,255,255,.78)" }}>{site.location}</p>
             <a {...inquiryLinkPlain} className="wtp-btn wtp-btn--light">
               Send an enquiry
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} aria-hidden="true">
@@ -100,7 +97,7 @@ export default function Footer() {
 
         {/* Accreditations */}
         <div className="flex flex-wrap gap-2 pt-6">
-          {["TATO member", "TANAPA licensed", "KPAP aligned", "AMREF evacuation partner"].map(badge => (
+          {site.accreditations.map(badge => (
             <span
               key={badge}
               style={{
@@ -120,7 +117,7 @@ export default function Footer() {
         </div>
 
         <div className="wtp-footer-bottom">
-          <p>© {new Date().getFullYear()} Auraha Safi Explorers Ltd. Registered in Arusha, Tanzania.</p>
+          <p>© {new Date().getFullYear()} {site.brand} Ltd. Registered in Arusha, Tanzania.</p>
           <div className="flex gap-6">
             <Link href={ROUTES.faqs}>Terms &amp; booking conditions</Link>
             <Link href={ROUTES.faqs}>Privacy policy</Link>

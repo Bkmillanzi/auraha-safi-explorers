@@ -1,3 +1,5 @@
+import site from "@/content/site.json";
+
 /**
  * Temporary visibility switches.
  *
@@ -45,8 +47,9 @@ export const ROUTES = {
   plan: "/plan",
 } as const;
 
-export const WHATSAPP_URL = "https://wa.me/255658402886";
-export const INQUIRY_EMAIL = "info@aurahasafi.com";
+
+export const WHATSAPP_URL = site.whatsapp;
+export const INQUIRY_EMAIL = site.email;
 
 /* -------------------------------------------------------------------------- *
  * Carrying what the visitor was looking at into the planner

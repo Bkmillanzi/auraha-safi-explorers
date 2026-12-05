@@ -1,0 +1,59 @@
+{
+  "kicker": "Tanzania, your way",
+  "title": "Choose your safari style",
+  "lede": "Every traveller is different. Whether you want a lantern-lit luxury tent, the summit of Kilimanjaro or an easy-going family lodge, we build the journey around the way you like to travel.",
+  "items": [
+    {
+      "title": "Luxury tented lodges",
+      "subtitle": "Wilderness immersion with five-star ease",
+      "description": "Fine dining under acacia canopies, private plunge pools, four-poster beds and sunset drinks overlooking an active waterhole in the Serengeti.",
+      "image": "/photos/riverside-banda.jpg",
+      "features": [
+        "Butler service & fine dining",
+        "En-suite hot showers",
+        "Eco-solar luxury camps"
+      ],
+      "tag": "Conscious luxury",
+      "place": "Serengeti"
+    },
+    {
+      "title": "Mid-range comfort lodges",
+      "subtitle": "Authentic safari charm, outstanding value",
+      "description": "Hand-picked boutique lodges and permanent tented camps with warm Swahili hospitality, swimming pools, excellent meals and prime park access.",
+      "image": "/photos/game-drive-elephants.jpg",
+      "features": [
+        "Private en-suite rooms",
+        "Rift Valley & plains views",
+        "Family-friendly"
+      ],
+      "tag": "Most popular",
+      "place": "Northern circuit"
+    },
+    {
+      "title": "Bush-to-beach combinations",
+      "subtitle": "Big Five plains meet the Indian Ocean",
+      "description": "Follow the Great Migration across the Serengeti, then fly straight to Zanzibar for spice tours, reef snorkelling at Mnemba Atoll and dhow sailing.",
+      "image": "/photos/giraffe-lakeside.jpg",
+      "features": [
+        "Seamless bush flights",
+        "Stone Town heritage walks",
+        "White sand beaches"
+      ],
+      "tag": "Signature journey",
+      "place": "Serengeti & Zanzibar"
+    },
+    {
+      "title": "Kilimanjaro climbing",
+      "subtitle": "The Roof of Africa, 5,895 m",
+      "description": "Guided expeditions on high-acclimatisation routes such as Lemosho and Machame, with wilderness medical kits, pulse oximeters and fair-wage crews.",
+      "image": "/freepik__a-shirtless-male-hiker-standing-on-a-rocky-cliff-e__42742.png",
+      "features": [
+        "92%+ summit profile",
+        "Wilderness first responders",
+        "Four-season tents"
+      ],
+      "tag": "Bucket list",
+      "place": "Mount Kilimanjaro"
+    }
+  ]
+}

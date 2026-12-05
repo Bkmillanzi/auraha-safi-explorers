@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy
 
 on:
   push:
@@ -15,6 +15,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # ---------------------------------------------------------------------------
+  # GitHub Pages. Built WITH a basePath, because Pages serves from a sub-path.
+  # ---------------------------------------------------------------------------
   build:
     runs-on: ubuntu-latest
     steps:
@@ -49,3 +52,81 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # ---------------------------------------------------------------------------
+  # aurahasafi.com. A SEPARATE build with NO basePath — the Pages artifact above
+  # is broken on the domain and vice versa, which is the trap AGENTS.md opens
+  # with. Never copy one job's `out` to the other's target.
+  #
+  # Skipped with a notice until DEPLOY_SSH_KEY exists, so the workflow stays
+  # green on a fork or before the key is added.
+  # ---------------------------------------------------------------------------
+  domain:
+    name: Deploy to aurahasafi.com
+    runs-on: ubuntu-latest
+    env:
+      DEPLOY_HOST: aurahasafi.com
+      DEPLOY_USER: root
+      DEPLOY_PATH: /var/www/aurahasafi.com/
+    steps:
+      - name: Is the deploy key configured?
+        id: key
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          if [ -n "$DEPLOY_SSH_KEY" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Domain deploy skipped::Add the DEPLOY_SSH_KEY secret to publish to aurahasafi.com automatically. GitHub Pages was still updated."
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.key.outputs.present == 'true'
+
+      - name: Setup Node
+        if: steps.key.outputs.present == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        if: steps.key.outputs.present == 'true'
+        run: npm ci
+
+      - name: Build for the custom domain
+        if: steps.key.outputs.present == 'true'
+        run: npm run build
+        # NEXT_PUBLIC_BASE_PATH is deliberately unset here. Do not add it.
+
+      - name: Check the build before shipping it
+        if: steps.key.outputs.present == 'true'
+        run: |
+          test -s out/index.html || { echo "out/index.html is missing or empty"; exit 1; }
+          files=$(find out -type f | wc -l)
+          echo "built $files files"
+          [ "$files" -ge 40 ] || { echo "only $files files — refusing to rsync --delete over the live site"; exit 1; }
+          # grep -c exits 1 on zero matches, so capture it rather than chaining with &&
+          leaks=$(grep -c '"/auraha-safi-explorers/' out/index.html || true)
+          [ "$leaks" = "0" ] || { echo "basePath leaked into the domain build"; exit 1; }
+
+      - name: Upload to the server
+        if: steps.key.outputs.present == 'true'
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy
+          chmod 600 ~/.ssh/deploy
+          ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          rsync -az --delete -e "ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes" \
+            out/ "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH"
+
+      - name: Confirm it is live
+        if: steps.key.outputs.present == 'true'
+        run: |
+          local_bytes=$(wc -c < out/index.html)
+          live_bytes=$(curl -s --max-time 25 "https://$DEPLOY_HOST/?ci=$GITHUB_SHA" | wc -c)
+          echo "local $local_bytes bytes, live $live_bytes bytes"
+          [ "$local_bytes" = "$live_bytes" ] || { echo "the live page does not match what was uploaded"; exit 1; }

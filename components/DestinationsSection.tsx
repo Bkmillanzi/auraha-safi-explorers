@@ -3,117 +3,28 @@ import { useState } from "react";
 import { asset } from "@/lib/basePath";
 import { inquiryLink } from "@/lib/features";
 import SectionHeading from "@/components/SectionHeading";
+import content from "@/content/destinations.json";
+import type { Destination } from "@/content/types";
+
+const items = content.items as Destination[];
 
 const CATEGORIES = ["All", "Northern Circuit", "Southern Circuit", "Islands & Coast", "Mountains"];
-
-const DESTINATIONS = [
-  {
-    id: 1,
-    name: "Serengeti National Park",
-    circuit: "Northern Circuit",
-    region: "Mara & Simiyu, Tanzania",
-    image: asset("/photos/leopard-and-cub.jpg"),
-    rating: 4.98,
-    reviews: 3840,
-    price: 2890,
-    tag: "Iconic Migration",
-    tagColor: "bg-[#B8722E]",
-    bestSeason: "July–Oct (River Crossings) | Jan–Mar (Calving)",
-    wildlife: "Wildebeest Migration, Lions, Leopards, Cheetahs, Hyenas",
-    desc: "14,763 km² of untamed golden plains. Witness two million wildebeest brave crocodile-infested rivers and track legendary predator prides across granite kopjes.",
-  },
-  {
-    id: 2,
-    name: "Ngorongoro Crater",
-    circuit: "Northern Circuit",
-    region: "Arusha Region, Tanzania",
-    image: asset("/photos/elephant-close.jpg"),
-    rating: 4.97,
-    reviews: 2950,
-    price: 2450,
-    tag: "UNESCO 8th Wonder",
-    tagColor: "bg-[#1F5C3A]",
-    bestSeason: "Year-Round Prime Game Viewing",
-    wildlife: "Black Rhinos, Big Tusker Elephants, Hippo Pools, Flamingos",
-    desc: "The world's largest unbroken volcanic caldera. A 600-meter deep sanctuary sheltering 25,000 large mammals and the rarest black rhinos in East Africa.",
-  },
-  {
-    id: 3,
-    name: "Tarangire National Park",
-    circuit: "Northern Circuit",
-    region: "Manyara Region, Tanzania",
-    image: asset("/photos/elephant-herd.jpg"),
-    rating: 4.88,
-    reviews: 1420,
-    price: 1850,
-    tag: "Elephant Haven",
-    tagColor: "bg-[#B8722E]",
-    bestSeason: "June–November (Dry Season Gathering)",
-    wildlife: "300+ Elephant Herds, Tree Leopards, Pythons, 550 Bird Species",
-    desc: "Famous for colossal thousand-year-old baobab trees and the largest elephant herds on earth gathering along the life-giving Tarangire River.",
-  },
-  {
-    id: 4,
-    name: "Mount Kilimanjaro (5,895m)",
-    circuit: "Mountains",
-    region: "Kilimanjaro Region, Tanzania",
-    image: asset("/freepik__a-shirtless-male-hiker-standing-on-a-rocky-cliff-e__42742.png"),
-    rating: 4.96,
-    reviews: 2180,
-    price: 2780,
-    tag: "Roof of Africa",
-    tagColor: "bg-[#6B3A1F]",
-    bestSeason: "Jan–March & June–October (Clear Skies)",
-    wildlife: "Colobus Monkeys, Alpine Raptors, Giant Senecio Flora",
-    desc: "The highest free-standing mountain on Earth. Journey through five distinct ecological climate zones from equatorial rainforest to eternal glacial summit.",
-  },
-  {
-    id: 5,
-    name: "Zanzibar Archipelago",
-    circuit: "Islands & Coast",
-    region: "Unguja & Pemba, Tanzania",
-    image: "https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?w=800&q=80",
-    rating: 4.93,
-    reviews: 4610,
-    price: 1490,
-    tag: "Turquoise Spice Isle",
-    tagColor: "bg-[#1F5C3A]",
-    bestSeason: "June–October & December–March",
-    wildlife: "Dolphins, Green Sea Turtles, Red Colobus Monkeys",
-    desc: "Powder-white sand beaches, coral reefs at Mnemba Atoll, historic Stone Town UNESCO alleyways, and organic vanilla and clove plantations.",
-  },
-  {
-    id: 6,
-    name: "Nyerere National Park (Selous)",
-    circuit: "Southern Circuit",
-    region: "Pwani & Morogoro, Tanzania",
-    image: asset("/photos/caracal.jpg"),
-    rating: 4.91,
-    reviews: 860,
-    price: 2100,
-    tag: "Untamed Riverlands",
-    tagColor: "bg-[#6B3A1F]",
-    bestSeason: "July–November (Best Boat & Walk Safaris)",
-    wildlife: "African Wild Dogs, Rufiji Crocodiles, Hippo Pods, Lions",
-    desc: "Africa's greatest raw wilderness. Experience sunset boat safaris on the Rufiji River and authentic walking safaris on foot alongside armed rangers.",
-  },
-];
 
 export default function DestinationsSection({ hideHeading }: Readonly<{ hideHeading?: boolean }>) {
   const [category, setCategory] = useState("All");
 
   const filtered = category === "All"
-    ? DESTINATIONS
-    : DESTINATIONS.filter(d => d.circuit === category);
+    ? items
+    : items.filter(d => d.circuit === category);
 
   return (
     <section className="wtp-section" id="destinations">
       <div className="wtp-section-inner">
         {!hideHeading && (
           <SectionHeading
-            kicker="Northern Tanzania and beyond"
-            title="Where your journey can take you"
-            lede="From the Serengeti plains and the Ngorongoro Crater to the glaciers of Kilimanjaro and the reefs of Zanzibar — the places we know best, and when to be there."
+            kicker={content.kicker}
+            title={content.title}
+            lede={content.lede}
           />
         )}
 
@@ -150,7 +61,7 @@ export default function DestinationsSection({ hideHeading }: Readonly<{ hideHead
               </div>
 
               <div className="wtp-card-photo">
-                <img src={dest.image} alt={dest.name} loading="lazy" />
+                <img src={asset(dest.image)} alt={dest.name} loading="lazy" />
                 <div className="wtp-card-shade" />
                 <span className="wtp-card-badge">{dest.tag}</span>
                 <h3>{dest.name}</h3>

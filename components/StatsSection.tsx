@@ -1,6 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { asset } from "@/lib/basePath";
+import content from "@/content/stats.json";
+import type { Stat } from "@/content/types";
+
+const items = content.items as Stat[];
 
 function Counter({ target, suffix = "" }: Readonly<{ target: number; suffix?: string }>) {
   const [count, setCount] = useState(0);
@@ -28,13 +32,6 @@ function Counter({ target, suffix = "" }: Readonly<{ target: number; suffix?: st
   return <span ref={ref}>{count.toLocaleString()}{suffix}</span>;
 }
 
-const STATS = [
-  { label: "Guests guided", value: 48000, suffix: "+" },
-  { label: "Routes & itineraries", value: 120, suffix: "+" },
-  { label: "Guides & mountain crew", value: 340, suffix: "+" },
-  { label: "Years on the ground", value: 15, suffix: "" },
-];
-
 export default function StatsSection() {
   return (
     <section className="wtp-band">
@@ -54,8 +51,8 @@ export default function StatsSection() {
       <div className="relative" style={{ padding: "60px clamp(20px, 4vw, 40px) 66px" }}>
         <div className="wtp-section-inner">
           <div className="wtp-intro">
-            <p className="wtp-kicker" style={{ color: "var(--wtp-secondary)" }}>Our impact</p>
-            <h2 className="wtp-heading" style={{ color: "#fff" }}>Trusted by thousands of explorers</h2>
+            <p className="wtp-kicker" style={{ color: "var(--wtp-secondary)" }}>{content.kicker}</p>
+            <h2 className="wtp-heading" style={{ color: "#fff" }}>{content.title}</h2>
             <div className="wtp-ornament" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6}>
                 <circle cx="12" cy="12" r="9" />
@@ -65,7 +62,7 @@ export default function StatsSection() {
           </div>
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-px mt-10" style={{ background: "rgba(255,255,255,.14)" }}>
-            {STATS.map(stat => (
+            {items.map(stat => (
               <div key={stat.label} className="text-center" style={{ background: "var(--wtp-primary)", padding: "34px 18px" }}>
                 <div
                   style={{

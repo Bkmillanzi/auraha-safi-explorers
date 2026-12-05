@@ -1,0 +1,31 @@
+{
+  "kicker": "Stories from the wild",
+  "title": "Little moments. Lasting stories.",
+  "lede": "Honest impressions from travellers who crossed Tanzania with our local team, in their own words.",
+  "items": [
+    {
+      "id": 1,
+      "name": "Sarah Chen",
+      "role": "Wildlife photographer",
+      "destination": "Serengeti",
+      "image": "/photos/leopard-and-cub.jpg",
+      "quote": "Auraha Safi turned a lifelong plan into the most magical two weeks of my life. Watching the migration up close, with a guide narrating every moment — I have travelled to more than forty countries and this was something else."
+    },
+    {
+      "id": 2,
+      "name": "Marcus Rodriguez",
+      "role": "Adventure traveller",
+      "destination": "Mount Kilimanjaro",
+      "image": "/freepik__a-shirtless-male-hiker-standing-on-a-rocky-cliff-e__42742.png",
+      "quote": "Summiting Kilimanjaro with this team was everything I hoped for. Their safety protocols, their acclimatisation knowledge and their relentless encouragement got me to Uhuru Peak in one piece."
+    },
+    {
+      "id": 3,
+      "name": "Amelia Park",
+      "role": "Luxury travel writer",
+      "destination": "Zanzibar",
+      "image": "https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?w=900&q=80",
+      "quote": "I write about luxury travel for a living and this genuinely raised the bar. The Zanzibar extension — a private dhow at sunset, a Swahili dinner, a spice farm at dawn — felt real rather than staged."
+    }
+  ]
+}

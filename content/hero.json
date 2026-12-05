@@ -1,0 +1,20 @@
+{
+  "eyebrow": "Arusha, Tanzania",
+  "titleLines": ["From open plains to", "unforgettable summits."],
+  "description": "Private safaris, Kilimanjaro climbs and Zanzibar escapes, planned day by day by a local team who know every trail and sunrise.",
+  "ctaLabel": "Plan your journey",
+  "slides": [
+    {
+      "src": "/freepik__a-shirtless-male-hiker-standing-on-a-rocky-cliff-e__42742.png",
+      "alt": "Trekker on a ridge above the Tanzanian highlands"
+    },
+    {
+      "src": "/photos/game-drive-elephants.jpg",
+      "alt": "Guests watching an elephant family from the safari cruiser"
+    },
+    {
+      "src": "/photos/leopard-and-cub.jpg",
+      "alt": "A leopard and her cub crossing open grassland"
+    }
+  ]
+}

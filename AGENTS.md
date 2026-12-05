@@ -287,3 +287,53 @@ On 28 Nov 2026 `aurahasafi.com` briefly resolved to `18.236.27.87` and
 day. If rsync starts timing out again, check `dig +short aurahasafi.com`
 before assuming the server is down; `varlecon.com` on the same box is a quick
 second opinion.
+
+---
+
+## The content lives in `content/`, not in the components
+
+Every word, card, price and picture path on the site is in `content/*.json`.
+The components import it; none of it is hardcoded any more. `content/types.ts`
+is the compiler's view of those files and `lib/adminSchema.ts` is the editor's
+— **a new field has to be added in both** or it will either not typecheck or
+not be editable.
+
+Editing the JSON by hand is still perfectly fine. It is the same file the
+editor writes.
+
+## The editor at `/admin`
+
+The client changes the site themselves at `/admin`. It is a static page like
+any other; what makes it work is a GitHub fine-grained token the client pastes
+once, which lives in their browser's localStorage and never goes anywhere but
+api.github.com. There is no server and no session.
+
+Saving writes every changed file in **one** commit through the git data API
+(blobs → tree → commit → move the ref). That matters: the simpler contents API
+is one commit per file, so a save touching four sections would trigger four
+deploys.
+
+`docs/editing-the-site.md` is the guide written for the client. Point them at
+that, not at this file.
+
+The page is reachable by anyone who knows the address — unavoidable on a static
+export — but nothing can be changed without a token, and it carries
+`robots: noindex`. Do not add a link to it from the site.
+
+Pictures uploaded through the editor are scaled to 1600px and re-encoded as
+JPEG in the browser before they are committed, so they need no further
+processing. They land in `public/photos/uploads/`.
+
+## CI now deploys to both targets
+
+`.github/workflows/deploy.yml` has a third job that builds **again, without
+`NEXT_PUBLIC_BASE_PATH`**, and rsyncs that to aurahasafi.com. The two builds
+are deliberately separate; copying the Pages artifact to the domain is the bug
+this guide opens with.
+
+That job needs a repository secret, `DEPLOY_SSH_KEY`: the private half of an
+SSH key whose public half is in `/root/.ssh/authorized_keys` on the VPS.
+Without the secret the job prints a notice and skips, so CI stays green.
+
+Once the key is in place, client edits reach the domain by themselves and the
+manual rsync becomes a fallback rather than the only route.

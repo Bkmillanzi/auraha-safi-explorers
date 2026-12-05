@@ -3,45 +3,10 @@ import SectionHeading from "@/components/SectionHeading";
 import { asset } from "@/lib/basePath";
 import SectionMore from "@/components/SectionMore";
 import { inquiryLink } from "@/lib/features";
+import content from "@/content/styles.json";
+import type { Style } from "@/content/types";
 
-const STYLES = [
-  {
-    title: "Luxury tented lodges",
-    subtitle: "Wilderness immersion with five-star ease",
-    description: "Fine dining under acacia canopies, private plunge pools, four-poster beds and sunset drinks overlooking an active waterhole in the Serengeti.",
-    image: asset("/photos/riverside-banda.jpg"),
-    features: ["Butler service & fine dining", "En-suite hot showers", "Eco-solar luxury camps"],
-    tag: "Conscious luxury",
-    place: "Serengeti",
-  },
-  {
-    title: "Mid-range comfort lodges",
-    subtitle: "Authentic safari charm, outstanding value",
-    description: "Hand-picked boutique lodges and permanent tented camps with warm Swahili hospitality, swimming pools, excellent meals and prime park access.",
-    image: asset("/photos/game-drive-elephants.jpg"),
-    features: ["Private en-suite rooms", "Rift Valley & plains views", "Family-friendly"],
-    tag: "Most popular",
-    place: "Northern circuit",
-  },
-  {
-    title: "Bush-to-beach combinations",
-    subtitle: "Big Five plains meet the Indian Ocean",
-    description: "Follow the Great Migration across the Serengeti, then fly straight to Zanzibar for spice tours, reef snorkelling at Mnemba Atoll and dhow sailing.",
-    image: asset("/photos/giraffe-lakeside.jpg"),
-    features: ["Seamless bush flights", "Stone Town heritage walks", "White sand beaches"],
-    tag: "Signature journey",
-    place: "Serengeti & Zanzibar",
-  },
-  {
-    title: "Kilimanjaro climbing",
-    subtitle: "The Roof of Africa, 5,895 m",
-    description: "Guided expeditions on high-acclimatisation routes such as Lemosho and Machame, with wilderness medical kits, pulse oximeters and fair-wage crews.",
-    image: asset("/freepik__a-shirtless-male-hiker-standing-on-a-rocky-cliff-e__42742.png"),
-    features: ["92%+ summit profile", "Wilderness first responders", "Four-season tents"],
-    tag: "Bucket list",
-    place: "Mount Kilimanjaro",
-  },
-];
+const items = content.items as Style[];
 
 export default function SafariStylesSection({ moreHref, moreLabel, hideHeading }: Readonly<{ moreHref?: string; moreLabel?: string; hideHeading?: boolean }>) {
   return (
@@ -49,14 +14,14 @@ export default function SafariStylesSection({ moreHref, moreLabel, hideHeading }
       <div className="wtp-section-inner">
         {!hideHeading && (
           <SectionHeading
-            kicker="Tanzania, your way"
-            title="Choose your safari style"
-            lede="Every traveller is different. Whether you want a lantern-lit luxury tent, the summit of Kilimanjaro or an easy-going family lodge, we build the journey around the way you like to travel."
+            kicker={content.kicker}
+            title={content.title}
+            lede={content.lede}
           />
         )}
 
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mt-9">
-          {STYLES.map(style => (
+          {items.map(style => (
             <article key={style.title} className="wtp-card">
               <div className="wtp-card-meta">
                 <div className="wtp-card-place">
@@ -76,7 +41,7 @@ export default function SafariStylesSection({ moreHref, moreLabel, hideHeading }
               </div>
 
               <div className="wtp-card-photo">
-                <img src={style.image} alt={style.title} loading="lazy" />
+                <img src={asset(style.image)} alt={style.title} loading="lazy" />
                 <div className="wtp-card-shade" />
                 <h3>{style.title}</h3>
               </div>

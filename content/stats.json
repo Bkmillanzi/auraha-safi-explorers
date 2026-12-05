@@ -1,0 +1,26 @@
+{
+  "kicker": "Our impact",
+  "title": "Trusted by thousands of explorers",
+  "items": [
+    {
+      "label": "Guests guided",
+      "value": 48000,
+      "suffix": "+"
+    },
+    {
+      "label": "Routes & itineraries",
+      "value": 120,
+      "suffix": "+"
+    },
+    {
+      "label": "Guides & mountain crew",
+      "value": 340,
+      "suffix": "+"
+    },
+    {
+      "label": "Years on the ground",
+      "value": 15,
+      "suffix": ""
+    }
+  ]
+}

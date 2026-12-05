@@ -3,33 +3,11 @@ import { useState } from "react";
 import SectionHeading from "@/components/SectionHeading";
 import SectionMore from "@/components/SectionMore";
 import { inquiryLink } from "@/lib/features";
+import content from "@/content/faqs.json";
+import type { Faq } from "@/content/types";
 
-const FAQS = [
-  {
-    q: "When is the best time to see the Great Migration?",
-    a: "The migration is a year-round movement rather than a single event. From July to October the herds cross the Mara River in the northern Serengeti. From January to March they gather on the short-grass plains of the southern Serengeti around Ndutu for calving, when thousands of calves are born each day and predator activity is at its peak.",
-  },
-  {
-    q: "Are park fees and crater permits included in your quotes?",
-    a: "Yes, in full. Every proposal includes TANAPA park entrance fees, the Ngorongoro Crater descent vehicle fee, concession and camping or lodge fees, transit permits and 18% Tanzanian VAT. You will not be asked for anything extra at a gate.",
-  },
-  {
-    q: "What luggage limits apply on internal safari flights?",
-    a: "Domestic bush flights between the Serengeti, Arusha and Zanzibar are flown on Cessna Caravans with a strict limit of 15 kg (33 lb) per passenger in soft-sided duffel bags, with no rigid frames or hard wheels. Anything over that can be stored free of charge at our Arusha office.",
-  },
-  {
-    q: "What health precautions and vaccinations do I need?",
-    a: "A yellow fever certificate is required if you arrive from, or transit for more than twelve hours through, a country with risk of transmission. We strongly recommend speaking to a travel clinic about anti-malarial medication, tetanus and hepatitis cover before you fly.",
-  },
-  {
-    q: "What is normal tipping etiquette in Tanzania?",
-    a: "Tipping is customary and appreciated. For a private safari driver-guide the norm is USD 15–25 per vehicle per day from the group. On Kilimanjaro, budget USD 20–25 per day for the lead guide, USD 12–15 for assistant guides and USD 8–10 per porter. Most lodges keep a communal staff box, around USD 5–10 per room per night.",
-  },
-  {
-    q: "Can you handle dietary or accessibility requests?",
-    a: "Yes. Our partner lodges and mobile bush chefs cater for vegetarian, vegan, lactose-free, coeliac, kosher-style and halal diets, and we can plan around limited mobility. Tell us at enquiry stage so the kitchen and the route can be prepared in advance.",
-  },
-];
+const items = content.items as Faq[];
+import { asset } from "@/lib/basePath";
 
 export default function FaqSection({ moreHref, moreLabel, hideHeading }: Readonly<{ moreHref?: string; moreLabel?: string; hideHeading?: boolean }>) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -39,9 +17,9 @@ export default function FaqSection({ moreHref, moreLabel, hideHeading }: Readonl
       <div className="wtp-section-inner">
         {!hideHeading && (
           <SectionHeading
-            kicker="Your questions, answered"
-            title="Plan with clarity. Travel with ease."
-            lede="A few helpful answers before you begin, checked by the guides who run these journeys every week."
+            kicker={content.kicker}
+            title={content.title}
+            lede={content.lede}
           />
         )}
 
@@ -84,7 +62,7 @@ export default function FaqSection({ moreHref, moreLabel, hideHeading }: Readonl
 
           {/* Numbered accordion */}
           <div>
-            {FAQS.map((faq, idx) => {
+            {items.map((faq, idx) => {
               const open = openIndex === idx;
               return (
                 <div key={faq.q} className={`wtp-accordion-item${open ? " is-open" : ""}`}>

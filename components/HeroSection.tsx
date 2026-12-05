@@ -2,12 +2,10 @@
 import { useState, useEffect } from "react";
 import { asset } from "@/lib/basePath";
 import { inquiryLink } from "@/lib/features";
+import content from "@/content/hero.json";
+import type { HeroSlide } from "@/content/types";
 
-const HERO_IMAGES = [
-  { src: "/freepik__a-shirtless-male-hiker-standing-on-a-rocky-cliff-e__42742.png", alt: "Trekker on a ridge above the Tanzanian highlands" },
-  { src: "/photos/game-drive-elephants.jpg", alt: "Guests watching an elephant family from the safari cruiser" },
-  { src: "/photos/leopard-and-cub.jpg", alt: "A leopard and her cub crossing open grassland" },
-];
+const HERO_IMAGES = content.slides as HeroSlide[];
 
 export default function HeroSection() {
   const [active, setActive] = useState(0);
@@ -37,21 +35,21 @@ export default function HeroSection() {
 
       <div className="wtp-hero-content">
         <div className="wtp-hero-copy">
-          <p className="wtp-hero-eyebrow animate-fade-in-up">Arusha, Tanzania</p>
+          <p className="wtp-hero-eyebrow animate-fade-in-up">{content.eyebrow}</p>
 
           <h1 className="wtp-hero-title animate-fade-in-up-delay-1">
-            From open plains to
-            <br />
-            unforgettable summits.
+            {content.titleLines.map((line, i) => (
+              <span key={line}>
+                {i > 0 && <br />}
+                {line}
+              </span>
+            ))}
           </h1>
 
-          <p className="wtp-hero-description animate-fade-in-up-delay-2">
-            Private safaris, Kilimanjaro climbs and Zanzibar escapes, planned day by day
-            by a local team who know every trail and sunrise.
-          </p>
+          <p className="wtp-hero-description animate-fade-in-up-delay-2">{content.description}</p>
 
           <a {...inquiryLink()} className="wtp-hero-cta animate-fade-in-up-delay-3">
-            Plan your journey
+            {content.ctaLabel}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>

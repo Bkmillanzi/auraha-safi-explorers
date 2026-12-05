@@ -1,0 +1,134 @@
+{
+  "kicker": "Stay beautifully in the wild",
+  "title": "Where the day becomes a memory",
+  "lede": "From canvas hideaways to restful garden lodges, your stay is part of the story. These are the camps and lodges we book most often, chosen for where they put you at dawn.",
+  "regions": [
+    "All stays",
+    "Southern Tanzania",
+    "Northern Tanzania",
+    "Serengeti",
+    "Arusha town"
+  ],
+  "items": [
+    {
+      "name": "Camp Bastian",
+      "region": "Southern Tanzania",
+      "place": "Mikumi",
+      "kind": "Mid range",
+      "description": "A mid-range camp of cottages just outside Mikumi National Park, within easy reach of the gate for an early start on the plains.",
+      "photo": "/photos/riverside-banda.jpg",
+      "areaPhoto": true,
+      "photoSubject": "A riverside camp banda in southern Tanzania"
+    },
+    {
+      "name": "Camp Lilac",
+      "region": "Southern Tanzania",
+      "place": "Mikumi",
+      "kind": "Tented camp",
+      "description": "A tented camp on the edge of Mikumi, used on our southern circuit itineraries as the base for a full day of game driving.",
+      "photo": "/photos/young-elephant.jpg",
+      "areaPhoto": true,
+      "photoSubject": "A young elephant feeding near Mikumi"
+    },
+    {
+      "name": "Angalia Tented Camp",
+      "region": "Southern Tanzania",
+      "place": "Mikumi",
+      "kind": "Tented camp",
+      "description": "Built in traditional style a few kilometres from Mikumi, on the park boundary — close enough to hear the bush after dark.",
+      "photo": "/photos/elephant-herd.jpg",
+      "areaPhoto": true,
+      "photoSubject": "An elephant family in the southern woodland"
+    },
+    {
+      "name": "Farm of Dreams Lodge",
+      "region": "Northern Tanzania",
+      "place": "Karatu",
+      "kind": "Lodge",
+      "description": "A lodge in the Gyekrum area just outside Karatu, with a pool and a restaurant, about an hour from the Ngorongoro crater rim.",
+      "photo": "/photos/giraffe-pair.jpg",
+      "areaPhoto": true,
+      "photoSubject": "Giraffe on the plains of northern Tanzania"
+    },
+    {
+      "name": "Ngorongoro Coffee Lodge",
+      "region": "Northern Tanzania",
+      "place": "Karatu",
+      "kind": "Lodge",
+      "description": "A Karatu lodge set in the coffee country on the approach to Ngorongoro, a comfortable overnight before the crater descent.",
+      "photo": "/photos/caracal.jpg",
+      "areaPhoto": true,
+      "photoSubject": "A caracal in the grass of the northern highlands"
+    },
+    {
+      "name": "Octagon Lodge",
+      "region": "Northern Tanzania",
+      "place": "Karatu",
+      "kind": "Lodge",
+      "description": "A garden lodge in Karatu with a pool and restaurant, roughly fifteen minutes from the Ngorongoro Conservation Area gate.",
+      "photo": "/photos/elephant-close.jpg",
+      "areaPhoto": true,
+      "photoSubject": "An elephant on the Ngorongoro approach"
+    },
+    {
+      "name": "Moyo Luxury Camp",
+      "region": "Serengeti",
+      "place": "Serengeti",
+      "kind": "Luxury camp",
+      "description": "Luxury tents raised on wooden platforms, each with its own veranda, in the Seronera valley at the heart of the Serengeti.",
+      "photo": "/photos/leopard-and-cub.jpg",
+      "areaPhoto": true,
+      "photoSubject": "A leopard and her cub in the Serengeti"
+    },
+    {
+      "name": "Tanzania Bush Camp",
+      "region": "Serengeti",
+      "place": "Serengeti",
+      "kind": "Luxury camp",
+      "description": "A wholly Tanzanian-owned and managed camp of a dozen tents in the central Serengeti, with a sister camp up on the Mara River.",
+      "photo": "/photos/game-drive-elephants.jpg",
+      "areaPhoto": true,
+      "photoSubject": "Elephants seen from the cruiser in the Serengeti"
+    },
+    {
+      "name": "Serengeti Queen",
+      "region": "Serengeti",
+      "place": "Serengeti",
+      "kind": "Tented camp",
+      "description": "A Serengeti camp used on our migration itineraries, placed for early morning drives out onto the plains.",
+      "photo": "/photos/giraffe-lakeside.jpg",
+      "areaPhoto": true,
+      "photoSubject": "A giraffe beside water on the Serengeti edge"
+    },
+    {
+      "name": "Under The Shade Hotel",
+      "region": "Arusha town",
+      "place": "Arusha",
+      "kind": "Town hotel",
+      "description": "A quiet town hotel in Arusha for the night before a safari or a climb, with space to sort kit and a proper breakfast.",
+      "photo": "/photos/stays/arusha-mount-meru.jpg",
+      "areaPhoto": true,
+      "photoSubject": "Mount Meru rising over the Arusha region"
+    },
+    {
+      "name": "Planet Lodge",
+      "region": "Arusha town",
+      "place": "Arusha",
+      "kind": "Town lodge",
+      "description": "Garden cottages in Arusha, a short drive from the airport road — the usual arrival and briefing base on our northern trips.",
+      "photo": "/photos/warthog.jpg",
+      "areaPhoto": true,
+      "photoSubject": "A warthog in the bush of the Arusha region"
+    },
+    {
+      "name": "Beach Holiday Lodge",
+      "region": "Arusha town",
+      "place": "Arusha",
+      "kind": "Town lodge",
+      "description": "A relaxed Arusha lodge for the first and last nights of a journey, when what matters most is a shower and a long sleep.",
+      "photo": "/photos/riverside-banda.jpg",
+      "areaPhoto": true,
+      "photoSubject": "A shaded banda in the Arusha region"
+    }
+  ]
+}
