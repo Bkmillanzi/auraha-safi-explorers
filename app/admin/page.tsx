@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { SECTIONS, type SectionSchema } from "@/lib/adminSchema";
+import { PUBLISH_IS_AUTOMATIC, SAVED_MESSAGE, SECTIONS, type SectionSchema } from "@/lib/adminSchema";
 import { FieldInput } from "@/components/admin/Fields";
 import Preview from "@/components/admin/Previews";
 import type { PreparedImage } from "@/lib/adminImage";
@@ -185,7 +185,7 @@ export default function AdminPage() {
 
       setOriginal(structuredClone(draft));
       setStaged({});
-      setSaved("Saved. The site rebuilds itself and the change appears in a couple of minutes.");
+      setSaved(SAVED_MESSAGE);
     } catch (e) {
       setSaveError(explain(e));
     } finally {
@@ -232,7 +232,7 @@ export default function AdminPage() {
           {dirty && <span className="adm-dirty">{changedSections.length} section{changedSections.length === 1 ? "" : "s"} changed</span>}
           {saving && <span className="adm-note">{saving}…</span>}
           <button type="button" className="adm-btn adm-btn--primary" onClick={save} disabled={!dirty || Boolean(saving)}>
-            {saving ? "Saving…" : "Save and publish"}
+            {saving ? "Saving…" : PUBLISH_IS_AUTOMATIC ? "Save and publish" : "Save"}
           </button>
           <button type="button" className="adm-btn adm-btn--quiet" onClick={signOut}>Sign out</button>
         </div>

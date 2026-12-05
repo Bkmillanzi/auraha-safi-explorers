@@ -55,6 +55,18 @@ import { asset } from "@/lib/basePath";
 
 Run everything from the project root: `~/Documents/apps/auraha-safi-explorers`.
 
+**One change since the editor at `/admin` exists.** The client's edits commit
+to GitHub, not to this machine, so `out/` can be behind what they saved. Pull
+before you build, or you will publish an older site over their change:
+
+```bash
+git pull && npm run build
+```
+
+Then the usual rsync. `npm run deploy` does the pull, the build, the checks
+below and the upload in one go, but it is a convenience, not a replacement —
+the steps below are still the deploy.
+
 ### 1. Build
 
 ```bash

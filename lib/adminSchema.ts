@@ -12,6 +12,20 @@
 
 import { ICON_KEYS } from "@/components/PillarIcon";
 
+/**
+ * Does saving publish by itself?
+ *
+ * False while GitHub Actions is unavailable: a save still records the change
+ * safely, but someone has to run `npm run deploy` for it to reach the site.
+ * Set this back to true the moment CI runs again — and not before, because the
+ * client reads whatever it says here and plans their day around it.
+ */
+export const PUBLISH_IS_AUTOMATIC = false;
+
+export const SAVED_MESSAGE = PUBLISH_IS_AUTOMATIC
+  ? "Saved. The site rebuilds itself and the change appears in a couple of minutes."
+  : "Saved, and your change is safely recorded. It appears on the live site once it is published — let your developer know, or it goes out with the next update.";
+
 export type Field =
   | { kind: "text"; key: string; label: string; help?: string; placeholder?: string }
   | { kind: "textarea"; key: string; label: string; rows?: number; help?: string }

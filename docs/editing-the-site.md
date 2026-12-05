@@ -57,13 +57,15 @@ not saved it yet.
 
 ## Publishing
 
-**Save and publish**, top right. Everything changed is published in one go.
+**Save**, top right. Everything you changed is recorded in one go, and nothing
+is lost from that moment on.
 
-The site rebuilds itself and the change is live in about two minutes. Refresh
-the page after that — and if it still looks the same, add `?x=1` to the web
-address to get past the browser's cache.
+Your change does not appear on the live site straight away. Publishing is a
+separate step your developer runs, so tell them once you have saved and they
+will put it live. Once it is up, refresh — and if the page still looks the
+same, add `?x=1` to the web address to get past the browser's cache.
 
-Closing the tab with unsaved changes will prompt first. Nothing is published
+Closing the tab with unsaved changes will prompt first. Nothing is recorded
 until Save is pressed.
 
 ---
@@ -96,4 +98,4 @@ look at the history and put back any version — it takes a minute.
 | *The token does not have permission* | It was created without **Contents: Read and write**. |
 | *Someone else saved while you were editing* | Two people had the editor open. Reload and redo the change. |
 | *Could not reach GitHub* | The internet dropped. Nothing was published; try again. |
-| Saved, but the site looks unchanged | Give it two minutes, then refresh with `?x=1` on the end of the address. |
+| Saved, but the site looks unchanged | Expected — publishing is a separate step. Tell your developer. |
