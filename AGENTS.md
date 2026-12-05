@@ -109,6 +109,14 @@ Note the details — they matter:
   `out/` at a path that does not exist there; rsync then aborts before
   transferring, which is harmless but does nothing.
 
+Both hostnames reach the same machine, so if `aurahasafi.com` ever stops
+resolving to it again, rsync to the box's own name instead and the site still
+updates:
+
+```bash
+rsync -avz --delete out/ root@varlecon.com:/var/www/aurahasafi.com/
+```
+
 If SSH refuses with `Permission denied (publickey,password)`, the key has a
 passphrase and the agent is empty:
 
