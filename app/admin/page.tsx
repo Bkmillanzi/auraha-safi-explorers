@@ -6,9 +6,19 @@ import { PUBLISH_IS_AUTOMATIC, SAVED_MESSAGE, SECTIONS, type SectionSchema } fro
 import { FieldInput } from "@/components/admin/Fields";
 import Preview from "@/components/admin/Previews";
 import type { PreparedImage } from "@/lib/adminImage";
-import { checkToken, commitFiles, explain, readFile, REPO_NAME, REPO_OWNER } from "@/lib/github";
-
-const TOKEN_KEY = "auraha:admin:token";
+import { checkToken, commitFiles, explain, readFile } from "@/lib/github";
+import {
+  endSession,
+  forget,
+  hasVault,
+  lock,
+  MIN_PIN_LENGTH,
+  RECOMMENDED_PIN_LENGTH,
+  resumeSession,
+  startSession,
+  unlock,
+  WrongPin,
+} from "@/lib/adminLock";
 
 type Draft = Record<string, Record<string, unknown>>;
 type Staged = Record<string, { base64: string; path: string; localUrl: string }>;
@@ -18,6 +28,8 @@ export default function AdminPage() {
   const [account, setAccount] = useState<string | null>(null);
   const [connecting, setConnecting] = useState(false);
   const [connectError, setConnectError] = useState<string | null>(null);
+  /** "setup" on a new device, "locked" once a token is stored here. */
+  const [phase, setPhase] = useState<"starting" | "setup" | "locked">("starting");
 
   const [draft, setDraft] = useState<Draft>({});
   const [original, setOriginal] = useState<Draft>({});
@@ -37,12 +49,12 @@ export default function AdminPage() {
   /* ---------------------------------------------------------------- connect */
 
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem(TOKEN_KEY);
-      if (stored) connect(stored, true);
-    } catch {
-      /* private browsing: they just sign in each time */
+    const open = resumeSession();
+    if (open) {
+      connect(open, true);
+      return;
     }
+    setPhase(hasVault() ? "locked" : "setup");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -54,33 +66,71 @@ export default function AdminPage() {
       if (!who.canWrite) throw new Error("That token can read the site but not change it. It needs Contents: Read and write.");
       setToken(candidate);
       setAccount(who.login);
-      try {
-        localStorage.setItem(TOKEN_KEY, candidate);
-      } catch {
-        /* nothing to remember it with; that is fine */
-      }
+      startSession(candidate);
       await loadAll(candidate);
     } catch (e) {
       if (!quiet) setConnectError(explain(e));
       else {
-        try {
-          localStorage.removeItem(TOKEN_KEY);
-        } catch { /* ignore */ }
+        // A stored token that GitHub now refuses is worse than none: it would
+        // fail again every time. Make them set the device up afresh.
+        endSession();
+        setPhase(hasVault() ? "locked" : "setup");
       }
     } finally {
       setConnecting(false);
     }
   }
 
-  function signOut() {
+  /** First run on a device: check the token, then seal it under the PIN. */
+  async function setUpDevice(candidate: string, pin: string) {
+    setConnecting(true);
+    setConnectError(null);
     try {
-      localStorage.removeItem(TOKEN_KEY);
-    } catch { /* ignore */ }
+      const who = await checkToken(candidate);
+      if (!who.canWrite) throw new Error("That token can read the site but not change it. It needs Contents: Read and write.");
+      await lock(candidate, pin);
+      setToken(candidate);
+      setAccount(who.login);
+      startSession(candidate);
+      await loadAll(candidate);
+    } catch (e) {
+      setConnectError(explain(e));
+    } finally {
+      setConnecting(false);
+    }
+  }
+
+  /** Every day after that: the PIN alone. */
+  async function unlockDevice(pin: string) {
+    setConnecting(true);
+    setConnectError(null);
+    try {
+      const recovered = await unlock(pin);
+      await connect(recovered);
+    } catch (e) {
+      setConnectError(e instanceof WrongPin ? e.message : explain(e));
+      if (e instanceof WrongPin && e.remaining === 0) setPhase("setup");
+    } finally {
+      setConnecting(false);
+    }
+  }
+
+  function signOut() {
+    endSession();
     setToken(null);
     setAccount(null);
     setDraft({});
     setOriginal({});
     setStaged({});
+    setPhase(hasVault() ? "locked" : "setup");
+  }
+
+  /** Throw away the stored token so this device starts over. */
+  function forgetDevice() {
+    if (!confirm("Forget this computer? The editor will need the access token again, not just the PIN.")) return;
+    forget();
+    signOut();
+    setPhase("setup");
   }
 
   /* ------------------------------------------------------------------ load */
@@ -196,7 +246,18 @@ export default function AdminPage() {
   /* --------------------------------------------------------------- screens */
 
   if (!token) {
-    return <Connect onConnect={connect} busy={connecting} error={connectError} />;
+    if (phase === "starting") {
+      return (
+        <main className="adm-shell adm-centre">
+          <p className="adm-note">Just a moment…</p>
+        </main>
+      );
+    }
+    return phase === "locked" ? (
+      <Unlock onUnlock={unlockDevice} onForget={forgetDevice} busy={connecting} error={connectError} />
+    ) : (
+      <SetUp onSetUp={setUpDevice} busy={connecting} error={connectError} />
+    );
   }
 
   if (loading) {
@@ -229,12 +290,13 @@ export default function AdminPage() {
           <span className="adm-sub">signed in as {account}</span>
         </div>
         <div className="adm-top-actions">
+          <span className="adm-sub adm-until">unlocked for today</span>
           {dirty && <span className="adm-dirty">{changedSections.length} section{changedSections.length === 1 ? "" : "s"} changed</span>}
           {saving && <span className="adm-note">{saving}…</span>}
           <button type="button" className="adm-btn adm-btn--primary" onClick={save} disabled={!dirty || Boolean(saving)}>
             {saving ? "Saving…" : PUBLISH_IS_AUTOMATIC ? "Save and publish" : "Save"}
           </button>
-          <button type="button" className="adm-btn adm-btn--quiet" onClick={signOut}>Sign out</button>
+          <button type="button" className="adm-btn adm-btn--quiet" onClick={signOut}>Lock</button>
         </div>
       </header>
 
@@ -347,40 +409,35 @@ export default function AdminPage() {
   );
 }
 
-/* ------------------------------------------------------------------ connect */
+/* ------------------------------------------------------------- the two doors */
 
-function Connect({
-  onConnect,
+/** First time on this computer: the token, sealed under a PIN. */
+function SetUp({
+  onSetUp,
   busy,
   error,
-}: Readonly<{ onConnect: (token: string) => void; busy: boolean; error: string | null }>) {
-  const [value, setValue] = useState("");
-  const tokenUrl = `https://github.com/settings/personal-access-tokens/new`;
+}: Readonly<{ onSetUp: (token: string, pin: string) => void; busy: boolean; error: string | null }>) {
+  const [tokenValue, setTokenValue] = useState("");
+  const [pin, setPin] = useState("");
+  const [again, setAgain] = useState("");
+
+  const mismatch = again.length > 0 && pin !== again;
+  const tooShort = pin.length > 0 && pin.length < MIN_PIN_LENGTH;
+  const ready = tokenValue.trim() && pin.length >= MIN_PIN_LENGTH && pin === again;
 
   return (
     <main className="adm-shell adm-centre">
       <div className="adm-connect">
-        <h1 className="adm-h1">Site editor</h1>
+        <h1 className="adm-h1">Set up this computer</h1>
         <p className="adm-note">
-          This is where the wording, the cards and the pictures on aurahasafi.com are changed.
-          Saving here publishes to the live site, so everything you change is seen by visitors
-          a couple of minutes later.
+          This only happens once. Afterwards the editor asks for the PIN alone, and
+          asks again each new day.
         </p>
-
-        <ol className="adm-steps">
-          <li>
-            Open <a href={tokenUrl} target="_blank" rel="noopener noreferrer">GitHub&apos;s token page</a> while
-            signed in to the account that owns the site.
-          </li>
-          <li>Under <b>Repository access</b>, choose <b>Only select repositories</b> and pick <code>{REPO_OWNER}/{REPO_NAME}</code>.</li>
-          <li>Under <b>Permissions → Repository permissions</b>, set <b>Contents</b> to <b>Read and write</b>. Nothing else is needed.</li>
-          <li>Generate the token, copy it, and paste it below. It stays in this browser and is never sent anywhere except GitHub.</li>
-        </ol>
 
         <form
           onSubmit={e => {
             e.preventDefault();
-            if (value.trim()) onConnect(value.trim());
+            if (ready) onSetUp(tokenValue.trim(), pin);
           }}
         >
           <div className="adm-field">
@@ -390,19 +447,106 @@ function Connect({
               type="password"
               autoComplete="off"
               placeholder="github_pat_…"
-              value={value}
-              onChange={e => setValue(e.target.value)}
+              value={tokenValue}
+              onChange={e => setTokenValue(e.target.value)}
             />
+            <p className="adm-help">
+              From whoever looks after the website. It is stored on this computer only,
+              scrambled so that it is unreadable without the PIN.
+            </p>
           </div>
+
+          <div className="adm-field adm-field--narrow">
+            <label htmlFor="adm-pin">Choose a PIN</label>
+            <input
+              id="adm-pin"
+              type="password"
+              inputMode="numeric"
+              autoComplete="off"
+              value={pin}
+              onChange={e => setPin(e.target.value)}
+            />
+            <p className="adm-help">
+              {RECOMMENDED_PIN_LENGTH} digits or more. If one was given to you, use that.
+            </p>
+            {tooShort && <p className="adm-error">At least {MIN_PIN_LENGTH} digits.</p>}
+          </div>
+
+          <div className="adm-field adm-field--narrow">
+            <label htmlFor="adm-pin2">PIN again</label>
+            <input
+              id="adm-pin2"
+              type="password"
+              inputMode="numeric"
+              autoComplete="off"
+              value={again}
+              onChange={e => setAgain(e.target.value)}
+            />
+            {mismatch && <p className="adm-error">The two PINs are different.</p>}
+          </div>
+
           {error && <p className="adm-error">{error}</p>}
-          <button type="submit" className="adm-btn adm-btn--primary" disabled={busy || !value.trim()}>
-            {busy ? "Checking…" : "Open the editor"}
+          <button type="submit" className="adm-btn adm-btn--primary" disabled={busy || !ready}>
+            {busy ? "Checking…" : "Remember this device"}
           </button>
         </form>
 
         <p className="adm-fineprint">
-          If this token is ever lost or shared by mistake, delete it on GitHub&apos;s token page and
-          make a new one. It can only change this website, nothing else.
+          The PIN keeps the token safe on this computer. It is not a password for the
+          website itself — to stop someone editing the site, delete the token on
+          GitHub rather than changing the PIN.
+        </p>
+      </div>
+    </main>
+  );
+}
+
+/** Every day after that. */
+function Unlock({
+  onUnlock,
+  onForget,
+  busy,
+  error,
+}: Readonly<{ onUnlock: (pin: string) => void; onForget: () => void; busy: boolean; error: string | null }>) {
+  const [pin, setPin] = useState("");
+
+  return (
+    <main className="adm-shell adm-centre">
+      <div className="adm-connect adm-connect--narrow">
+        <h1 className="adm-h1">Site editor</h1>
+        <p className="adm-note">Enter your PIN to open the editor.</p>
+
+        <form
+          onSubmit={e => {
+            e.preventDefault();
+            if (pin) onUnlock(pin);
+          }}
+        >
+          <div className="adm-field adm-field--narrow">
+            <label htmlFor="adm-unlock">PIN</label>
+            <input
+              id="adm-unlock"
+              type="password"
+              inputMode="numeric"
+              autoComplete="off"
+              autoFocus
+              value={pin}
+              onChange={e => setPin(e.target.value)}
+            />
+          </div>
+          {error && <p className="adm-error">{error}</p>}
+          <button type="submit" className="adm-btn adm-btn--primary" disabled={busy || !pin}>
+            {busy ? "Unlocking…" : "Open the editor"}
+          </button>
+        </form>
+
+        <p className="adm-fineprint">
+          Forgotten it? There is no way to recover it — ask for the access token again
+          and{" "}
+          <button type="button" className="adm-linkish" onClick={onForget}>
+            set this computer up afresh
+          </button>
+          .
         </p>
       </div>
     </main>

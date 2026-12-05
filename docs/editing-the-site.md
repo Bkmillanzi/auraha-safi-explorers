@@ -10,30 +10,30 @@ of the site.
 
 ---
 
-## Signing in, once
+## Your PIN
 
-The editor needs permission to change the website. That permission is a token
-from GitHub, created once and then remembered by the browser.
+Opening the editor needs a PIN. Whoever looks after the website will give you
+one — it is a few digits, like a bank card.
 
-1. Sign in to GitHub with the account that owns the site.
-2. Go to **Settings → Developer settings → Personal access tokens → Fine-grained tokens**, or open
-   <https://github.com/settings/personal-access-tokens/new> directly.
-3. Give it a name like `Website editor`, and an expiry. A year is reasonable.
-4. **Repository access** → *Only select repositories* → pick
-   `Bkmillanzi/auraha-safi-explorers`.
-5. **Permissions → Repository permissions** → set **Contents** to
-   **Read and write**. Leave everything else alone.
-6. Generate the token and copy it. GitHub shows it once.
-7. Open `/admin`, paste it in, and press **Open the editor**.
+The editor asks for it **once a day**. Enter it in the morning and it stays
+open until the end of the day; tomorrow it asks again. Closing the browser
+also ends it, so on a shared or borrowed computer, close the window when you
+are finished.
 
-The token stays in that browser and goes nowhere except GitHub. If it is ever
-lost, pasted somewhere by mistake, or the laptop goes missing, delete it on the
-same GitHub page and make a new one. It can only change this website.
+Ten wrong tries and the computer clears itself, and your developer will have to
+set it up again. There is no way to recover a forgotten PIN — ask for a new
+one rather than guessing.
 
-Use the same browser each time and you will not be asked again. **Sign out** in
-the top right forgets it — do that on a shared computer.
+### Setting up a new computer
 
----
+The first time on any computer, the editor asks for an access token as well as
+the PIN. That comes from your developer; it is not something you can make
+yourself. Paste it, enter the PIN twice, and press **Remember this device**.
+After that the computer only ever asks for the PIN.
+
+The token is kept on that computer, scrambled so that it cannot be read
+without the PIN. It is never sent anywhere except GitHub, which is where the
+website is kept.
 
 ## Making a change
 

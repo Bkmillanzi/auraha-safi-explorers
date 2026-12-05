@@ -373,3 +373,23 @@ matching the existing practice.
 
 Once the key is in place, client edits reach the domain by themselves and the
 manual rsync becomes a fallback rather than the only route.
+
+## The PIN on `/admin`
+
+The client types a PIN, not a token. `lib/adminLock.ts` encrypts the token
+with a key derived from the PIN (PBKDF2-SHA256, 310k iterations) and keeps
+only the ciphertext in localStorage; the decrypted token lives in
+sessionStorage with an expiry at the next local midnight, which is what makes
+it ask again each day. Ten wrong PINs wipes the stored token.
+
+Be accurate about what this is. The site is a static export, so a PIN cannot
+protect the *site* — the page's own source is public. It protects the *token*
+on that device. The thing that actually stops someone editing the site is the
+token, and the way to revoke access is to delete it at
+https://github.com/settings/tokens, not to change the PIN.
+
+The encrypted token is deliberately **not** published with the site. A
+6-digit PIN over a publicly downloadable ciphertext is a few GPU-hours from a
+repository write token, so it has to be installed per device.
+
+`npm run admin:pin` prints a PIN and the message to send the client.
