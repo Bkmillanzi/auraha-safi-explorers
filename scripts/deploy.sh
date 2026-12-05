@@ -22,6 +22,23 @@ else
   git pull --ff-only
 fi
 
+# The owner edits through the service on the VPS, which writes into its own
+# checkout. Unless GITHUB_TOKEN is set over there, those edits exist nowhere
+# else — so take them before building, or this deploy would publish an older
+# site straight over her work.
+echo "==> Collecting her content from the server"
+if rsync -az -e "ssh -o ConnectTimeout=15 -o BatchMode=yes" \
+     "$TARGET:/srv/auraha-site/content/" ./content/ 2>/dev/null; then
+  if [ -n "$(git status --porcelain content/)" ]; then
+    echo "    she has changed:"
+    git status --porcelain content/ | sed 's/^/      /'
+  else
+    echo "    nothing new"
+  fi
+else
+  echo "    could not reach the server — building with the content in this checkout"
+fi
+
 echo "==> Building for the custom domain"
 # Deliberately unset: a build carrying the basePath is broken on this domain.
 unset NEXT_PUBLIC_BASE_PATH || true
@@ -37,7 +54,10 @@ leaks=$(grep -c '"/auraha-safi-explorers/' out/index.html || true)
 [ "$leaks" = "0" ] || { echo "    FAILED: basePath leaked into the build"; exit 1; }
 
 echo "==> Uploading to $TARGET"
-rsync -az --delete out/ "$TARGET:$REMOTE_PATH"
+# --no-owner --no-group matters: without them, rsync running as root stamps
+# this Mac's user id onto the web root, and the service (which runs as
+# `auraha`) can no longer publish her edits.
+rsync -az --delete --no-owner --no-group out/ "$TARGET:$REMOTE_PATH"
 
 echo "==> Confirming it is actually live"
 local_bytes=$(wc -c < out/index.html | tr -d ' ')

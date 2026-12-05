@@ -121,6 +121,26 @@ Note the details — they matter:
   `out/` at a path that does not exist there; rsync then aborts before
   transferring, which is harmless but does nothing.
 
+**Add `--no-owner --no-group`.** Without them, rsync running as root stamps
+your Mac's user id (501) onto the web root, and the editor service — which
+runs as `auraha` — can no longer publish. That is how the directory came to be
+owned by `UNKNOWN:staff` before the service existed:
+
+```bash
+rsync -avz --delete --no-owner --no-group out/ root@aurahasafi.com:/var/www/aurahasafi.com/
+```
+
+**And take her edits first.** She edits through the service, which writes into
+`/srv/auraha-site`. While `GITHUB_TOKEN` is unset over there, those edits exist
+nowhere else, so deploying without collecting them publishes an older site over
+her work:
+
+```bash
+rsync -az root@varlecon.com:/srv/auraha-site/content/ ./content/
+```
+
+`npm run deploy` does both of these for you.
+
 Both hostnames reach the same machine, so if `aurahasafi.com` ever stops
 resolving to it again, rsync to the box's own name instead and the site still
 updates:
@@ -438,3 +458,8 @@ Things worth knowing before changing it:
   rsync over the site**, or you will overwrite her work.
 
 `npm run server:pin` makes her PIN and the two `.env` lines.
+
+Installed 5 Dec 2026. Her current PIN is on the box at `/root/auraha-pin.txt`
+(mode 600) — it was generated there so that it never passed through a chat log
+or a terminal transcript. `GITHUB_TOKEN` is deliberately empty for now, which
+means no undo history and the "take her edits first" rule above applies.
