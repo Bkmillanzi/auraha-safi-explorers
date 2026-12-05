@@ -335,6 +335,11 @@ That job needs a repository secret, `DEPLOY_SSH_KEY`: the private half of an
 SSH key whose public half is in `/home/deploy/.ssh/authorized_keys` on the VPS.
 Without the secret the job prints a notice and skips, so CI stays green.
 
+It connects to **varlecon.com**, not aurahasafi.com. Same machine, but the
+public domain is managed elsewhere and spent part of 28 Nov 2026 pointing at
+AWS parking addresses; a deploy should not stop working because the site's DNS
+does. The job still *verifies* against https://aurahasafi.com afterwards.
+
 It connects as **`deploy`, not root**. That user owns
 `/var/www/aurahasafi.com` and nothing else, so a leaked deploy key cannot
 reach mailcow or anything else on the box. The authorized_keys line carries

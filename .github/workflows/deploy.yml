@@ -65,12 +65,18 @@ jobs:
     name: Deploy to aurahasafi.com
     runs-on: ubuntu-latest
     env:
-      DEPLOY_HOST: aurahasafi.com
+      # SSH goes to varlecon.com, the box's own stable hostname, NOT to
+      # aurahasafi.com. The two are the same machine, but the public domain is
+      # managed elsewhere and spent part of 28 Nov 2026 pointing at AWS parking
+      # addresses. Deploys should not stop working because the site's DNS does.
+      DEPLOY_HOST: varlecon.com
       # Deliberately not root. This user owns the website directory and nothing
       # else, so the key in DEPLOY_SSH_KEY cannot reach the rest of the box —
       # which also runs mailcow. See AGENTS.md, "CI now deploys to both targets".
       DEPLOY_USER: deploy
       DEPLOY_PATH: /var/www/aurahasafi.com/
+      # Where the result is checked afterwards: the public address.
+      SITE_URL: https://aurahasafi.com
     steps:
       - name: Is the deploy key configured?
         id: key
@@ -130,6 +136,6 @@ jobs:
         if: steps.key.outputs.present == 'true'
         run: |
           local_bytes=$(wc -c < out/index.html)
-          live_bytes=$(curl -s --max-time 25 "https://$DEPLOY_HOST/?ci=$GITHUB_SHA" | wc -c)
+          live_bytes=$(curl -s --max-time 25 "$SITE_URL/?ci=$GITHUB_SHA" | wc -c)
           echo "local $local_bytes bytes, live $live_bytes bytes"
           [ "$local_bytes" = "$live_bytes" ] || { echo "the live page does not match what was uploaded"; exit 1; }
