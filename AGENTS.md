@@ -393,3 +393,16 @@ The encrypted token is deliberately **not** published with the site. A
 repository write token, so it has to be installed per device.
 
 `npm run admin:pin` prints a PIN and the message to send the client.
+
+**You do the setup, not the client.** `/admin` on an unprepared computer shows
+a plain "ask whoever looks after the website" screen; the token form is behind
+a quiet "I look after the website" link. Open `/admin` on the owner's own
+computer, paste the token, set the PIN, press Remember this device — she never
+sees a token at all. It is per browser, so a laptop and a phone are two
+setups.
+
+If she ever needs to edit from anywhere, on any device, without a setup step,
+that needs a save endpoint on the VPS: a PIN checked server-side instead of a
+token held client-side. The content is plain JSON, so it is a contained change
+— but it is a server to write and secure, which is the trade being made by not
+doing it.

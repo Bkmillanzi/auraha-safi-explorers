@@ -12,28 +12,21 @@ of the site.
 
 ## Your PIN
 
-Opening the editor needs a PIN. Whoever looks after the website will give you
-one — it is a few digits, like a bank card.
+Opening the editor needs a PIN — a few digits, like a bank card. Whoever looks
+after your website will give you one and set your computer up the first time.
 
-The editor asks for it **once a day**. Enter it in the morning and it stays
-open until the end of the day; tomorrow it asks again. Closing the browser
-also ends it, so on a shared or borrowed computer, close the window when you
-are finished.
+After that the editor asks for the PIN **once a day**. Enter it in the morning
+and it stays open until the end of the day; tomorrow it asks again. Closing
+the browser also ends it, so on a shared or borrowed computer, close the window
+when you are finished.
 
-Ten wrong tries and the computer clears itself, and your developer will have to
-set it up again. There is no way to recover a forgotten PIN — ask for a new
-one rather than guessing.
+Ten wrong tries and the computer locks itself out and has to be set up again.
+A forgotten PIN cannot be looked up by anybody — ask for a new one rather than
+guessing.
 
-### Setting up a new computer
-
-The first time on any computer, the editor asks for an access token as well as
-the PIN. That comes from your developer; it is not something you can make
-yourself. Paste it, enter the PIN twice, and press **Remember this device**.
-After that the computer only ever asks for the PIN.
-
-The token is kept on that computer, scrambled so that it cannot be read
-without the PIN. It is never sent anywhere except GitHub, which is where the
-website is kept.
+If you ever open the editor and it says *this computer has not been set up for
+editing yet*, you are on a different computer or browser from usual. Nothing is
+wrong and nothing is lost; it just needs setting up once more.
 
 ## Making a change
 

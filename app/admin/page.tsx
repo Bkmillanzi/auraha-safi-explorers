@@ -29,7 +29,7 @@ export default function AdminPage() {
   const [connecting, setConnecting] = useState(false);
   const [connectError, setConnectError] = useState<string | null>(null);
   /** "setup" on a new device, "locked" once a token is stored here. */
-  const [phase, setPhase] = useState<"starting" | "setup" | "locked">("starting");
+  const [phase, setPhase] = useState<"starting" | "needsSetup" | "setup" | "locked">("starting");
 
   const [draft, setDraft] = useState<Draft>({});
   const [original, setOriginal] = useState<Draft>({});
@@ -54,7 +54,7 @@ export default function AdminPage() {
       connect(open, true);
       return;
     }
-    setPhase(hasVault() ? "locked" : "setup");
+    setPhase(hasVault() ? "locked" : "needsSetup");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -74,7 +74,7 @@ export default function AdminPage() {
         // A stored token that GitHub now refuses is worse than none: it would
         // fail again every time. Make them set the device up afresh.
         endSession();
-        setPhase(hasVault() ? "locked" : "setup");
+        setPhase(hasVault() ? "locked" : "needsSetup");
       }
     } finally {
       setConnecting(false);
@@ -109,7 +109,7 @@ export default function AdminPage() {
       await connect(recovered);
     } catch (e) {
       setConnectError(e instanceof WrongPin ? e.message : explain(e));
-      if (e instanceof WrongPin && e.remaining === 0) setPhase("setup");
+      if (e instanceof WrongPin && e.remaining === 0) setPhase("needsSetup");
     } finally {
       setConnecting(false);
     }
@@ -122,7 +122,7 @@ export default function AdminPage() {
     setDraft({});
     setOriginal({});
     setStaged({});
-    setPhase(hasVault() ? "locked" : "setup");
+    setPhase(hasVault() ? "locked" : "needsSetup");
   }
 
   /** Throw away the stored token so this device starts over. */
@@ -130,7 +130,7 @@ export default function AdminPage() {
     if (!confirm("Forget this computer? The editor will need the access token again, not just the PIN.")) return;
     forget();
     signOut();
-    setPhase("setup");
+    setPhase("needsSetup");
   }
 
   /* ------------------------------------------------------------------ load */
@@ -253,11 +253,13 @@ export default function AdminPage() {
         </main>
       );
     }
-    return phase === "locked" ? (
-      <Unlock onUnlock={unlockDevice} onForget={forgetDevice} busy={connecting} error={connectError} />
-    ) : (
-      <SetUp onSetUp={setUpDevice} busy={connecting} error={connectError} />
-    );
+    if (phase === "locked") {
+      return <Unlock onUnlock={unlockDevice} onForget={forgetDevice} busy={connecting} error={connectError} />;
+    }
+    if (phase === "setup") {
+      return <SetUp onSetUp={setUpDevice} busy={connecting} error={connectError} onBack={() => setPhase("needsSetup")} />;
+    }
+    return <NeedsSetup onBegin={() => setPhase("setup")} />;
   }
 
   if (loading) {
@@ -416,7 +418,8 @@ function SetUp({
   onSetUp,
   busy,
   error,
-}: Readonly<{ onSetUp: (token: string, pin: string) => void; busy: boolean; error: string | null }>) {
+  onBack,
+}: Readonly<{ onSetUp: (token: string, pin: string) => void; busy: boolean; error: string | null; onBack: () => void }>) {
   const [tokenValue, setTokenValue] = useState("");
   const [pin, setPin] = useState("");
   const [again, setAgain] = useState("");
@@ -430,8 +433,8 @@ function SetUp({
       <div className="adm-connect">
         <h1 className="adm-h1">Set up this computer</h1>
         <p className="adm-note">
-          This only happens once. Afterwards the editor asks for the PIN alone, and
-          asks again each new day.
+          For whoever looks after the website. Do this once on the owner&apos;s computer
+          and they will only ever see the PIN box from then on.
         </p>
 
         <form
@@ -492,9 +495,33 @@ function SetUp({
         </form>
 
         <p className="adm-fineprint">
+          <button type="button" className="adm-linkish" onClick={onBack}>← Back</button>
+          <br />
+          <br />
           The PIN keeps the token safe on this computer. It is not a password for the
           website itself — to stop someone editing the site, delete the token on
           GitHub rather than changing the PIN.
+        </p>
+      </div>
+    </main>
+  );
+}
+
+/** What the owner sees if she lands here before her computer is set up. */
+function NeedsSetup({ onBegin }: Readonly<{ onBegin: () => void }>) {
+  return (
+    <main className="adm-shell adm-centre">
+      <div className="adm-connect adm-connect--narrow">
+        <h1 className="adm-h1">Site editor</h1>
+        <p className="adm-note">
+          This computer has not been set up for editing yet. Ask whoever looks after
+          the website to set it up once — after that you will just be asked for your
+          PIN, and nothing else.
+        </p>
+        <p className="adm-fineprint">
+          <button type="button" className="adm-linkish" onClick={onBegin}>
+            I look after the website
+          </button>
         </p>
       </div>
     </main>
@@ -541,12 +568,13 @@ function Unlock({
         </form>
 
         <p className="adm-fineprint">
-          Forgotten it? There is no way to recover it — ask for the access token again
-          and{" "}
+          Forgotten your PIN? It cannot be looked up — ask whoever looks after the
+          website for a new one.
+          <br />
+          <br />
           <button type="button" className="adm-linkish" onClick={onForget}>
-            set this computer up afresh
+            Start this computer over
           </button>
-          .
         </p>
       </div>
     </main>
