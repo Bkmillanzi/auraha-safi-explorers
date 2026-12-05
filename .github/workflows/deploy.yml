@@ -70,10 +70,12 @@ jobs:
       # managed elsewhere and spent part of 28 Nov 2026 pointing at AWS parking
       # addresses. Deploys should not stop working because the site's DNS does.
       DEPLOY_HOST: varlecon.com
-      # Deliberately not root. This user owns the website directory and nothing
-      # else, so the key in DEPLOY_SSH_KEY cannot reach the rest of the box —
-      # which also runs mailcow. See AGENTS.md, "CI now deploys to both targets".
-      DEPLOY_USER: deploy
+      # root, matching how the site has always been deployed by hand. Note what
+      # that means for DEPLOY_SSH_KEY: it is root on a box that also runs
+      # mailcow. Keep it to this one repository's secrets, and if it is ever
+      # exposed, remove the key from /root/.ssh/authorized_keys first and
+      # rotate the secret second.
+      DEPLOY_USER: root
       DEPLOY_PATH: /var/www/aurahasafi.com/
       # Where the result is checked afterwards: the public address.
       SITE_URL: https://aurahasafi.com

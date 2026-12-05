@@ -340,20 +340,24 @@ are deliberately separate; copying the Pages artifact to the domain is the bug
 this guide opens with.
 
 That job needs a repository secret, `DEPLOY_SSH_KEY`: the private half of an
-SSH key whose public half is in `/home/deploy/.ssh/authorized_keys` on the VPS.
+SSH key whose public half is in `/root/.ssh/authorized_keys` on the VPS.
 Without the secret the job prints a notice and skips, so CI stays green.
+
+The key is `~/.ssh/auraha_deploy` on the developer's Mac, generated
+5 Dec 2026, no passphrase, comment `github-actions-deploy@aurahasafi`.
+**It is root on a box that also runs mailcow.** If it is ever exposed, delete
+that line from `/root/.ssh/authorized_keys` before anything else, then
+generate a new pair and replace the secret.
 
 It connects to **varlecon.com**, not aurahasafi.com. Same machine, but the
 public domain is managed elsewhere and spent part of 28 Nov 2026 pointing at
 AWS parking addresses; a deploy should not stop working because the site's DNS
 does. The job still *verifies* against https://aurahasafi.com afterwards.
 
-It connects as **`deploy`, not root**. That user owns
-`/var/www/aurahasafi.com` and nothing else, so a leaked deploy key cannot
-reach mailcow or anything else on the box. The authorized_keys line carries
-`restrict`, which drops port, agent and X11 forwarding and the pty while still
-allowing rsync. If you ever regenerate the key, replace that line rather than
-adding a second one.
+It connects as **root**, the same as the manual deploy. A confined `deploy`
+user owning only `/var/www/aurahasafi.com` would be safer and the workflow
+needs one line changed to use one; it was weighed and set aside in favour of
+matching the existing practice.
 
 Once the key is in place, client edits reach the domain by themselves and the
 manual rsync becomes a fallback rather than the only route.
